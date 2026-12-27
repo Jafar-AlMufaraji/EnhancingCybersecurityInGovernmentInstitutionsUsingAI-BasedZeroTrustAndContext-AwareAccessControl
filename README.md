@@ -34,7 +34,11 @@ Employees can sign in, complete verification when prompted, and request access t
 
 ## Run locally
 
-Install the .NET 8 SDK and extract the repository ZIP into a short path such as `C:\Gateway`, or clone the repository there. Open a terminal in the folder containing `run.ps1` and `run.sh`. The first build needs internet access to restore NuGet packages. SQLite is included, so there is no separate database server to configure.
+> [!IMPORTANT]
+> **Running this project from source requires the [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0).** The runtime alone cannot build the project.
+> After installation, open a new terminal and run `dotnet --list-sdks`. Look for an entry starting with `8.0.`.
+
+Extract the repository ZIP into a short path such as `C:\Gateway`, or clone the repository there. Open a terminal in the folder containing `run.ps1` and `run.sh`. The first build needs internet access to restore NuGet packages. SQLite is included, so there is no separate database server to configure.
 
 | Platform | First launch |
 | --- | --- |
