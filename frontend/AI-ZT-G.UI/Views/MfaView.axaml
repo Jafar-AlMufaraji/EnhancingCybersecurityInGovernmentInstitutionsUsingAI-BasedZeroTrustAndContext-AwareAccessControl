@@ -1,0 +1,81 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AI_ZT_G.UI.ViewModels"
+             xmlns:icons="using:Material.Icons.Avalonia"
+             x:Class="AI_ZT_G.UI.Views.MfaView"
+             x:DataType="vm:MfaViewModel">
+
+    <Grid Background="{DynamicResource AppBackground}">
+        <Border HorizontalAlignment="Center" VerticalAlignment="Center"
+                Width="440" Padding="36,32"
+                Background="{DynamicResource CardGradient}"
+                BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1"
+                CornerRadius="14" BoxShadow="0 1 2 #80000000, 0 24 60 0 #66000000">
+
+            <StackPanel Spacing="22">
+                <StackPanel Spacing="10" HorizontalAlignment="Center">
+                    <Grid Width="64" Height="64" HorizontalAlignment="Center">
+                        <Ellipse Stroke="{DynamicResource TrustMfaBrush}" StrokeThickness="2"
+                                 Fill="{DynamicResource MfaOverlay}"/>
+                        <Ellipse Width="36" Height="36" Stroke="{DynamicResource MfaFg}" StrokeThickness="1.5"
+                                 HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Ellipse Width="12" Height="12" Fill="{DynamicResource TrustMfaBrush}"
+                                 HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                    <TextBlock Text="Multi-Factor Authentication" Classes="h1"
+                               HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                    <TextBlock FontSize="12"
+                               HorizontalAlignment="Center"
+                               Foreground="{DynamicResource TextSecondary}">
+                        <Run Text="Trust score"/>
+                        <Run Text="{Binding TrustScore, StringFormat={}{0:F1}}" FontWeight="SemiBold" Foreground="{DynamicResource MfaFg}"/>
+                        <Run Text="— additional verification required"/>
+                    </TextBlock>
+                </StackPanel>
+
+                <Border Background="{DynamicResource MfaOverlay}"
+                        BorderBrush="{DynamicResource MfaBorder}" BorderThickness="1"
+                        CornerRadius="10" Padding="14"
+                        IsVisible="{Binding HintCode, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="SIMULATED SMS · POC ONLY" Classes="label"
+                                   Foreground="{DynamicResource MfaFg}"/>
+                        <TextBlock Text="{Binding HintCode}" FontFamily="{DynamicResource MonoFont}"
+                                   FontSize="24" FontWeight="Bold" LetterSpacing="4"
+                                   Foreground="{DynamicResource MfaFg}"/>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Text="6-DIGIT CODE" Classes="label"/>
+                    <TextBox Text="{Binding Code, Mode=TwoWay}"
+                             MaxLength="6" FontSize="24" FontWeight="SemiBold" LetterSpacing="6"
+                             HorizontalContentAlignment="Center"
+                             FontFamily="{DynamicResource MonoFont}"
+                             IsEnabled="{Binding !IsBusy}" Height="50"/>
+                </StackPanel>
+
+                <TextBlock Text="{Binding ErrorMessage}"
+                           IsVisible="{Binding ErrorMessage, Converter={x:Static ObjectConverters.IsNotNull}}"
+                           Foreground="{DynamicResource TrustDenyBrush}"
+                           FontSize="12" TextWrapping="Wrap"/>
+
+                <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Stretch">
+                    <Button Content="Cancel"
+                            Command="{Binding CancelCommand}"
+                            Height="40" MinWidth="110"/>
+                    <Button Content="Verify" Classes="Primary"
+                            Command="{Binding VerifyCommand}"
+                            Height="42"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            FontWeight="SemiBold"/>
+                </StackPanel>
+
+                <ProgressBar IsIndeterminate="True"
+                             IsVisible="{Binding IsBusy}"
+                             Height="2"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

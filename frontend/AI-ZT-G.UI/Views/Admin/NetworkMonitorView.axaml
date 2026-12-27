@@ -1,0 +1,161 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AI_ZT_G.UI.ViewModels"
+             xmlns:icons="using:Material.Icons.Avalonia"
+             x:Class="AI_ZT_G.UI.Views.Admin.NetworkMonitorView"
+             x:DataType="vm:NetworkMonitorViewModel">
+
+    <ScrollViewer>
+        <Grid Margin="24" RowDefinitions="Auto,Auto,Auto,Auto,*">
+
+            <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Margin="0,0,0,18">
+                <TextBlock Grid.Column="0" Text="Network Monitor" Classes="h1" VerticalAlignment="Center"/>
+            </Grid>
+
+            <!-- Network AI status strip (slim) -->
+            <Border Grid.Row="1" Classes="card-sm" Padding="14,10" Margin="0,0,0,16">
+                <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto">
+                    <icons:MaterialIcon Grid.Column="0" Kind="Lan" Width="16" Height="16"
+                                        VerticalAlignment="Center"
+                                        Foreground="{DynamicResource TrustMfaBrush}"/>
+                    <TextBlock Grid.Column="1" Text="Network AI"
+                               FontSize="12" FontWeight="SemiBold" Margin="8,0,10,0"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextPrimary}"/>
+
+                    <Border Grid.Column="2" Classes="pill allow"
+                            VerticalAlignment="Center"
+                            IsVisible="{Binding IsNetworkAiActive}">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <icons:MaterialIcon Kind="CheckCircle" Width="10" Height="10"
+                                                Foreground="{DynamicResource AllowFg}"/>
+                            <TextBlock Text="ACTIVE"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Classes="pill deny"
+                            VerticalAlignment="Center"
+                            IsVisible="{Binding !IsNetworkAiActive}">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <icons:MaterialIcon Kind="CloseCircle" Width="10" Height="10"
+                                                Foreground="{DynamicResource DenyFg}"/>
+                            <TextBlock Text="INACTIVE"/>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Grid.Column="3" Text="{Binding NetworkAucText}"
+                               FontSize="11" Margin="12,0,0,0"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextSecondary}"
+                               FontFamily="JetBrains Mono,Cascadia Mono,Consolas,monospace"
+                               IsVisible="{Binding HasNetworkAuc}"/>
+
+                    <Button Grid.Column="4" Command="{Binding OpenAiInsightsCommand}"
+                            Height="28" Padding="10,4"
+                            Background="Transparent"
+                            BorderBrush="Transparent">
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <TextBlock Text="Open AI Insights" FontSize="11"
+                                       Foreground="{DynamicResource AccentBrush}"/>
+                            <icons:MaterialIcon Kind="ArrowRight" Width="12" Height="12"
+                                                Foreground="{DynamicResource AccentBrush}"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Ping + Scan forms side by side -->
+            <Grid Grid.Row="2" ColumnDefinitions="*,*" Margin="0,0,0,16">
+
+                <!-- Ping -->
+                <Border Grid.Column="0" Classes="card" Margin="0,0,10,0">
+                    <StackPanel Spacing="12">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <icons:MaterialIcon Kind="AccessPoint" Width="18" Height="18"
+                                                Foreground="{DynamicResource AccentBrush}"/>
+                            <TextBlock Text="Ping" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimary}"/>
+                        </StackPanel>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBox Grid.Column="0" Text="{Binding PingHost, Mode=TwoWay}"
+                                     Watermark="host or IP" IsEnabled="{Binding !PingIsBusy}"/>
+                            <Button Grid.Column="1" Content="Ping" Classes="Primary" Margin="8,0,0,0"
+                                    Command="{Binding PingCommand}" Height="32" MinWidth="80"/>
+                        </Grid>
+                        <TextBlock Text="{Binding PingResult}"
+                                   FontFamily="Cascadia Mono,JetBrains Mono,Consolas,monospace"
+                                   FontSize="12"
+                                   IsVisible="{Binding PingResult, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                   Foreground="{DynamicResource TextPrimary}"/>
+                        <ProgressBar IsIndeterminate="True" IsVisible="{Binding PingIsBusy}" Height="2"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Port scan -->
+                <Border Grid.Column="1" Classes="card" Margin="10,0,0,0">
+                    <StackPanel Spacing="12">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <icons:MaterialIcon Kind="Radar" Width="18" Height="18"
+                                                Foreground="{DynamicResource TrustMfaBrush}"/>
+                            <TextBlock Text="Port scan" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimary}"/>
+                        </StackPanel>
+                        <TextBox Text="{Binding ScanHost, Mode=TwoWay}"
+                                 Watermark="host or IP" IsEnabled="{Binding !ScanIsBusy}"/>
+                        <TextBox Text="{Binding ScanPorts, Mode=TwoWay}"
+                                 Watermark="comma-separated ports, e.g. 22,80,443"
+                                 IsEnabled="{Binding !ScanIsBusy}"/>
+                        <Button Content="Scan" Classes="Primary"
+                                Command="{Binding ScanCommand}" HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center" Height="32"/>
+                        <ProgressBar IsIndeterminate="True" IsVisible="{Binding ScanIsBusy}" Height="2"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Scan results -->
+            <Border Grid.Row="3" Classes="card" Margin="0,0,0,16" Height="220" Padding="18">
+                <Grid RowDefinitions="Auto,*">
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,8">
+                        <TextBlock Text="Scan results" FontSize="13" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimary}"/>
+                        <TextBlock FontSize="11" Foreground="{DynamicResource TextSecondary}"
+                                   VerticalAlignment="Center">
+                            <Run Text="("/>
+                            <Run Text="{Binding ScanOpenCount}"/>
+                            <Run Text="open)"/>
+                        </TextBlock>
+                    </StackPanel>
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding ScanResults}"
+                              IsReadOnly="True" AutoGenerateColumns="False"
+                              GridLinesVisibility="Horizontal" HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Host" Binding="{Binding Host}"  Width="200"/>
+                            <DataGridTextColumn Header="Port" Binding="{Binding Port}"  Width="100"/>
+                            <DataGridCheckBoxColumn Header="Open" Binding="{Binding Open}" Width="90"/>
+                            <DataGridTextColumn Header="Elapsed (ms)" Binding="{Binding ElapsedMs}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <!-- Recent logs -->
+            <Border Grid.Row="4" Classes="card" Padding="18" Height="300">
+                <Grid RowDefinitions="Auto,*">
+                    <TextBlock Grid.Row="0" Text="Recent network activity"
+                               FontSize="13" FontWeight="SemiBold" Margin="0,0,0,8"
+                               Foreground="{DynamicResource TextPrimary}"/>
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding RecentLogs}"
+                              IsReadOnly="True" AutoGenerateColumns="False"
+                              GridLinesVisibility="Horizontal" HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Time (UTC)" Binding="{Binding TimestampUtc, StringFormat=yyyy-MM-dd HH:mm:ss}" Width="180"/>
+                            <DataGridTextColumn Header="Type"   Binding="{Binding ScanType}" Width="110"/>
+                            <DataGridTextColumn Header="Target" Binding="{Binding TargetIp}" Width="160"/>
+                            <DataGridTextColumn Header="Result" Binding="{Binding Result}"   Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,211 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AI_ZT_G.UI.ViewModels"
+             xmlns:icons="using:Material.Icons.Avalonia"
+             x:Class="AI_ZT_G.UI.Views.Admin.PolicyManagerView"
+             x:DataType="vm:PolicyManagerViewModel">
+
+    <ScrollViewer>
+        <Grid Margin="24" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+
+            <!-- Header -->
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,20">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+                    <icons:MaterialIcon Kind="ScaleBalance" Width="22" Height="22"
+                                        Foreground="{DynamicResource AccentHover}"/>
+                    <TextBlock Text="Policy Manager" Classes="h1" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Button Grid.Column="1" Content="Reset defaults"
+                        Command="{Binding ResetDefaultsCommand}" Height="34" Margin="0,0,8,0"/>
+                <Button Grid.Column="2" Content="Save" Classes="Primary"
+                        Command="{Binding SaveCommand}" Height="34" MinWidth="100"
+                        FontWeight="SemiBold"/>
+            </Grid>
+
+            <!-- Restart-required banner (shown after first save in this session) -->
+            <Border Grid.Row="1" IsVisible="{Binding SavedThisSession}"
+                    Padding="14" CornerRadius="10" Margin="0,0,0,16"
+                    Background="{DynamicResource MfaOverlay}"
+                    BorderBrush="{DynamicResource MfaBorder}" BorderThickness="1">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <icons:MaterialIcon Kind="InformationOutline" Width="16" Height="16"
+                                        Foreground="{DynamicResource TrustMfaBrush}"/>
+                    <TextBlock FontSize="12" TextWrapping="Wrap"
+                               Foreground="{DynamicResource TextPrimary}">
+                        Saved. Restart the application to apply the new weights —
+                        TrustScoreEngine caches PolicyWeights at startup (per design spec).
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <!-- Trust weights -->
+            <Border Grid.Row="2" Classes="card" Margin="0,0,0,16">
+                <StackPanel Spacing="14">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" Text="Trust score weights (must sum to 1.0)"
+                                   FontSize="13" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimary}"/>
+                        <TextBlock Grid.Column="1" FontSize="12">
+                            <Run Text="Sum:"/>
+                            <Run Text="{Binding WeightSum, StringFormat={}{0:F2}}" FontWeight="SemiBold"/>
+                        </TextBlock>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="120,*,Auto">
+                        <TextBlock Grid.Column="0" Text="Identity" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondary}"/>
+                        <Slider Grid.Column="1" Value="{Binding WIdentity, Mode=TwoWay}"
+                                Minimum="0" Maximum="1" SmallChange="0.01" LargeChange="0.05"/>
+                        <TextBlock Grid.Column="2" MinWidth="50" TextAlignment="Right"
+                                   Text="{Binding WIdentity, StringFormat={}{0:F2}}"
+                                   Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="120,*,Auto">
+                        <TextBlock Grid.Column="0" Text="Device" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondary}"/>
+                        <Slider Grid.Column="1" Value="{Binding WDevice, Mode=TwoWay}"
+                                Minimum="0" Maximum="1" SmallChange="0.01" LargeChange="0.05"/>
+                        <TextBlock Grid.Column="2" MinWidth="50" TextAlignment="Right"
+                                   Text="{Binding WDevice, StringFormat={}{0:F2}}"
+                                   Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="120,*,Auto">
+                        <TextBlock Grid.Column="0" Text="Location" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondary}"/>
+                        <Slider Grid.Column="1" Value="{Binding WLocation, Mode=TwoWay}"
+                                Minimum="0" Maximum="1" SmallChange="0.01" LargeChange="0.05"/>
+                        <TextBlock Grid.Column="2" MinWidth="50" TextAlignment="Right"
+                                   Text="{Binding WLocation, StringFormat={}{0:F2}}"
+                                   Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="120,*,Auto">
+                        <TextBlock Grid.Column="0" Text="Time" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondary}"/>
+                        <Slider Grid.Column="1" Value="{Binding WTime, Mode=TwoWay}"
+                                Minimum="0" Maximum="1" SmallChange="0.01" LargeChange="0.05"/>
+                        <TextBlock Grid.Column="2" MinWidth="50" TextAlignment="Right"
+                                   Text="{Binding WTime, StringFormat={}{0:F2}}"
+                                   Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="120,*,Auto">
+                        <TextBlock Grid.Column="0" Text="Behavior" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondary}"/>
+                        <Slider Grid.Column="1" Value="{Binding WBehavior, Mode=TwoWay}"
+                                Minimum="0" Maximum="1" SmallChange="0.01" LargeChange="0.05"/>
+                        <TextBlock Grid.Column="2" MinWidth="50" TextAlignment="Right"
+                                   Text="{Binding WBehavior, StringFormat={}{0:F2}}"
+                                   Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold"/>
+                    </Grid>
+
+                    <Border IsVisible="{Binding !WeightSumValid}"
+                            Padding="12" CornerRadius="8"
+                            Background="{DynamicResource DenyOverlay}"
+                            BorderBrush="{DynamicResource DenyBorder}" BorderThickness="1">
+                        <TextBlock FontSize="11"
+                                   Foreground="{DynamicResource DenyFg}">
+                            <Run Text="⚠ Weights must sum to 1.0 — current sum"/>
+                            <Run Text="{Binding WeightSum, StringFormat={}{0:F2}}" FontWeight="SemiBold"/>
+                        </TextBlock>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- Thresholds -->
+            <Border Grid.Row="3" Classes="card" Margin="0,0,0,16">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="Decision thresholds" FontSize="13" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimary}"/>
+                    <Grid ColumnDefinitions="120,*,Auto">
+                        <TextBlock Grid.Column="0" Text="Allow ≥" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondary}"/>
+                        <Slider Grid.Column="1" Value="{Binding AllowThreshold, Mode=TwoWay}"
+                                Minimum="0" Maximum="100" SmallChange="1" LargeChange="5"/>
+                        <TextBlock Grid.Column="2" MinWidth="50" TextAlignment="Right"
+                                   Text="{Binding AllowThreshold, StringFormat={}{0:F0}}"
+                                   Foreground="{DynamicResource TrustAllowBrush}" FontWeight="SemiBold"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="120,*,Auto">
+                        <TextBlock Grid.Column="0" Text="MFA ≥" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondary}"/>
+                        <Slider Grid.Column="1" Value="{Binding MfaThreshold, Mode=TwoWay}"
+                                Minimum="0" Maximum="100" SmallChange="1" LargeChange="5"/>
+                        <TextBlock Grid.Column="2" MinWidth="50" TextAlignment="Right"
+                                   Text="{Binding MfaThreshold, StringFormat={}{0:F0}}"
+                                   Foreground="{DynamicResource TrustMfaBrush}" FontWeight="SemiBold"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Risk penalty -->
+            <Border Grid.Row="4" Classes="card" Margin="0,0,0,16">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="Threat-IP risk penalty (subtracted from final score)"
+                               FontSize="13" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimary}"/>
+                    <Grid ColumnDefinitions="120,*,Auto">
+                        <TextBlock Grid.Column="0" Text="Low" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondary}"/>
+                        <Slider Grid.Column="1" Value="{Binding PenaltyLow, Mode=TwoWay}"
+                                Minimum="0" Maximum="100" SmallChange="1" LargeChange="5"/>
+                        <TextBlock Grid.Column="2" MinWidth="50" TextAlignment="Right"
+                                   Text="{Binding PenaltyLow, StringFormat=-{}{0:F0}}"
+                                   Foreground="{DynamicResource TrustDenyBrush}" FontWeight="SemiBold"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="120,*,Auto">
+                        <TextBlock Grid.Column="0" Text="Medium" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondary}"/>
+                        <Slider Grid.Column="1" Value="{Binding PenaltyMedium, Mode=TwoWay}"
+                                Minimum="0" Maximum="100" SmallChange="1" LargeChange="5"/>
+                        <TextBlock Grid.Column="2" MinWidth="50" TextAlignment="Right"
+                                   Text="{Binding PenaltyMedium, StringFormat=-{}{0:F0}}"
+                                   Foreground="{DynamicResource TrustDenyBrush}" FontWeight="SemiBold"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="120,*,Auto">
+                        <TextBlock Grid.Column="0" Text="High" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondary}"/>
+                        <Slider Grid.Column="1" Value="{Binding PenaltyHigh, Mode=TwoWay}"
+                                Minimum="0" Maximum="100" SmallChange="1" LargeChange="5"/>
+                        <TextBlock Grid.Column="2" MinWidth="50" TextAlignment="Right"
+                                   Text="{Binding PenaltyHigh, StringFormat=-{}{0:F0}}"
+                                   Foreground="{DynamicResource TrustDenyBrush}" FontWeight="SemiBold"/>
+                    </Grid>
+                    <TextBlock FontSize="11" Foreground="{DynamicResource TextSecondary}">
+                        <Run Text="Critical threat IPs trigger instant Deny (bypass) — not configurable here."/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <!-- ML blend -->
+            <Border Grid.Row="5" Classes="card">
+                <StackPanel Spacing="14">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" Text="BehaviorPIP — rules vs ML blend (must sum to 1.0)"
+                                   FontSize="13" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimary}"/>
+                        <TextBlock Grid.Column="1" FontSize="12">
+                            <Run Text="Sum:"/>
+                            <Run Text="{Binding MlBlendSum, StringFormat={}{0:F2}}" FontWeight="SemiBold"/>
+                        </TextBlock>
+                    </Grid>
+                    <Grid ColumnDefinitions="120,*,Auto">
+                        <TextBlock Grid.Column="0" Text="Rules weight" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondary}"/>
+                        <Slider Grid.Column="1" Value="{Binding MlBlendRules, Mode=TwoWay}"
+                                Minimum="0" Maximum="1" SmallChange="0.01" LargeChange="0.05"/>
+                        <TextBlock Grid.Column="2" MinWidth="50" TextAlignment="Right"
+                                   Text="{Binding MlBlendRules, StringFormat={}{0:F2}}"
+                                   Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="120,*,Auto">
+                        <TextBlock Grid.Column="0" Text="ML weight (auto)" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondary}"/>
+                        <ProgressBar Grid.Column="1" Value="{Binding MlBlendModel}" Minimum="0" Maximum="1" Height="6"/>
+                        <TextBlock Grid.Column="2" MinWidth="50" TextAlignment="Right"
+                                   Text="{Binding MlBlendModel, StringFormat={}{0:F2}}"
+                                   Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

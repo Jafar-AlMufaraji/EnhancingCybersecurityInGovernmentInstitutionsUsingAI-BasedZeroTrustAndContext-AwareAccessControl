@@ -1,0 +1,100 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AI_ZT_G.UI.ViewModels"
+             xmlns:icons="using:Material.Icons.Avalonia"
+             x:Class="AI_ZT_G.UI.Views.Admin.DocumentManagementView"
+             x:DataType="vm:DocumentManagementViewModel">
+
+    <Grid Margin="24" RowDefinitions="Auto,*">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,20">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+                <icons:MaterialIcon Kind="FileMultipleOutline" Width="22" Height="22"
+                                    Foreground="{DynamicResource AccentHover}"/>
+                <TextBlock Text="Document Management" Classes="h1" VerticalAlignment="Center"/>
+            </StackPanel>
+            <Button Grid.Column="1" Command="{Binding NewCommand}" Height="34" Margin="0,0,8,0">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <icons:MaterialIcon Kind="Plus" Width="14" Height="14"/>
+                    <TextBlock Text="New"/>
+                </StackPanel>
+            </Button>
+            <Button Grid.Column="2" Command="{Binding LoadCommand}" Height="34">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <icons:MaterialIcon Kind="Refresh" Width="14" Height="14"/>
+                    <TextBlock Text="Refresh"/>
+                </StackPanel>
+            </Button>
+        </Grid>
+
+        <!-- Body -->
+        <Grid Grid.Row="1" ColumnDefinitions="2*,*">
+
+            <!-- Documents grid -->
+            <Border Grid.Column="0" Margin="0,0,10,0" CornerRadius="10"
+                    Background="{DynamicResource CardGradient}"
+                    BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1"
+                    BoxShadow="0 1 2 #80000000, 0 2 6 #40000000">
+                <DataGrid ItemsSource="{Binding Documents}"
+                          SelectedItem="{Binding SelectedDocument}"
+                          IsReadOnly="True" AutoGenerateColumns="False"
+                          GridLinesVisibility="Horizontal" HeadersVisibility="Column"
+                          CanUserSortColumns="True" SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Title"       Binding="{Binding Title}"               Width="*"/>
+                        <DataGridTextColumn Header="Sensitivity" Binding="{Binding Sensitivity}"         Width="130"/>
+                        <DataGridTextColumn Header="Owner dept"  Binding="{Binding OwnerDepartmentName}" Width="130"/>
+                        <DataGridTextColumn Header="Created"     Binding="{Binding CreatedAtUtc, StringFormat=yyyy-MM-dd}" Width="110"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+
+            <!-- Edit pane -->
+            <Border Grid.Column="1" Classes="card" Margin="10,0,0,0">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="Edit document" FontSize="13"
+                               Foreground="{DynamicResource TextSecondary}"/>
+
+                    <StackPanel IsVisible="{Binding SelectedDocument, Converter={x:Static ObjectConverters.IsNull}}">
+                        <TextBlock Text="Select a document or click New" FontSize="12"
+                                   Foreground="{DynamicResource TextSecondary}"/>
+                    </StackPanel>
+
+                    <StackPanel IsVisible="{Binding SelectedDocument, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                Spacing="14">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Title" FontSize="11"
+                                       Foreground="{DynamicResource TextSecondary}"/>
+                            <TextBox Text="{Binding EditTitle, Mode=TwoWay}"/>
+                        </StackPanel>
+
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Sensitivity" FontSize="11"
+                                       Foreground="{DynamicResource TextSecondary}"/>
+                            <ComboBox ItemsSource="{Binding Sensitivities}"
+                                      SelectedItem="{Binding EditSensitivity}" HorizontalAlignment="Stretch"/>
+                        </StackPanel>
+
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Owner department" FontSize="11"
+                                       Foreground="{DynamicResource TextSecondary}"/>
+                            <ComboBox ItemsSource="{Binding Departments}"
+                                      SelectedItem="{Binding EditDepartment}" HorizontalAlignment="Stretch"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                            <Button Content="Save" Classes="Primary"
+                                    Command="{Binding SaveCommand}"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center" Height="36"
+                                    FontWeight="SemiBold"/>
+                            <Button Content="Delete" Classes="Danger"
+                                    Command="{Binding DeleteCommand}" Height="36"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

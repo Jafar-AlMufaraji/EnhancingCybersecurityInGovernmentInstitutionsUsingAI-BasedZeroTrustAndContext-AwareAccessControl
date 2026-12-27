@@ -1,0 +1,130 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AI_ZT_G.UI.ViewModels"
+             xmlns:icons="using:Material.Icons.Avalonia"
+             x:Class="AI_ZT_G.UI.Views.EmployeeHomeView"
+             x:DataType="vm:EmployeeHomeViewModel">
+
+    <Grid Background="{DynamicResource AppBackground}" RowDefinitions="Auto,*">
+
+        <!-- Top bar -->
+        <Border Grid.Row="0" Padding="24,16"
+                Background="{DynamicResource BgElevated}"
+                BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="0,0,0,1">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <icons:MaterialIcon Kind="ShieldCheckOutline" Width="22" Height="22"
+                                        Foreground="{DynamicResource AllowFg}"/>
+                    <TextBlock Text="AI-ZT-G" FontSize="15" FontWeight="SemiBold"
+                               VerticalAlignment="Center" LetterSpacing="-0.1"
+                               Foreground="{DynamicResource TextPrimary}"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+                    <Border Classes="chip">
+                        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                            <icons:MaterialIcon Kind="AccountOutline" Width="16" Height="16"
+                                                Foreground="{DynamicResource AccentHover}"/>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Username}" FontSize="12" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextPrimary}"/>
+                                <TextBlock FontSize="10"
+                                           Foreground="{DynamicResource TextTertiary}"
+                                           FontFamily="{DynamicResource MonoFont}">
+                                    <Run Text="session"/>
+                                    <Run Text="{Binding SessionIdShort}"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Button Content="Sign out" Command="{Binding SignOutCommand}" Height="34"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Body -->
+        <Grid Grid.Row="1" Margin="24" ColumnDefinitions="*,1.2*">
+
+            <!-- Welcome card -->
+            <Border Grid.Column="0" Classes="card-lg" Margin="0,0,12,0">
+                <StackPanel Spacing="16" VerticalAlignment="Center">
+                    <icons:MaterialIcon Kind="CheckCircleOutline" Width="48" Height="48"
+                                        Foreground="{DynamicResource TrustAllowBrush}"
+                                        HorizontalAlignment="Left"/>
+                    <TextBlock Text="Access granted" Classes="display"/>
+                    <TextBlock FontSize="13" TextWrapping="Wrap" LineHeight="20"
+                               Foreground="{DynamicResource TextSecondary}">
+                        <Run Text="Welcome,"/>
+                        <Run Text="{Binding Username}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                        <Run Text=". This session was issued after all 5 context factors were evaluated by the Policy Enforcement Point."/>
+                    </TextBlock>
+                    <Button Content="Open my documents" Classes="Primary"
+                            Command="{Binding OpenDocumentsCommand}"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center" Height="38"
+                            Margin="0,12,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Trust breakdown -->
+            <Border Grid.Column="1" Classes="card-lg" Margin="12,0,0,0">
+                <Grid RowDefinitions="Auto,Auto,*">
+                    <TextBlock Grid.Row="0" Text="TRUST SCORE" Classes="label"/>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,6,0,22">
+                        <TextBlock Text="{Binding TrustScore, StringFormat={}{0:F1}}"
+                                   FontSize="54" FontWeight="Bold" LineHeight="56" LetterSpacing="-1.2"
+                                   Foreground="{DynamicResource AllowFg}"/>
+                        <TextBlock Text="/ 100" FontSize="18"
+                                   VerticalAlignment="Bottom" Margin="0,0,0,12"
+                                   Foreground="{DynamicResource TextSecondary}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Spacing="12">
+                        <Grid ColumnDefinitions="120,*,Auto">
+                            <TextBlock Grid.Column="0" Text="Identity" Foreground="{DynamicResource TextSecondary}"/>
+                            <ProgressBar Grid.Column="1" Value="{Binding IdentityScore}" Maximum="100" Height="6"
+                                         Foreground="{DynamicResource AccentBrush}"/>
+                            <TextBlock Grid.Column="2" Text="{Binding IdentityScore, StringFormat={}{0:F0}}" Margin="12,0,0,0"
+                                       Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="120,*,Auto">
+                            <TextBlock Grid.Column="0" Text="Device" Foreground="{DynamicResource TextSecondary}"/>
+                            <ProgressBar Grid.Column="1" Value="{Binding DeviceScore}" Maximum="100" Height="6"
+                                         Foreground="{DynamicResource AccentBrush}"/>
+                            <TextBlock Grid.Column="2" Text="{Binding DeviceScore, StringFormat={}{0:F0}}" Margin="12,0,0,0"
+                                       Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="120,*,Auto">
+                            <TextBlock Grid.Column="0" Text="Location" Foreground="{DynamicResource TextSecondary}"/>
+                            <ProgressBar Grid.Column="1" Value="{Binding LocationScore}" Maximum="100" Height="6"
+                                         Foreground="{DynamicResource AccentBrush}"/>
+                            <TextBlock Grid.Column="2" Text="{Binding LocationScore, StringFormat={}{0:F0}}" Margin="12,0,0,0"
+                                       Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="120,*,Auto">
+                            <TextBlock Grid.Column="0" Text="Time" Foreground="{DynamicResource TextSecondary}"/>
+                            <ProgressBar Grid.Column="1" Value="{Binding TimeScore}" Maximum="100" Height="6"
+                                         Foreground="{DynamicResource AccentBrush}"/>
+                            <TextBlock Grid.Column="2" Text="{Binding TimeScore, StringFormat={}{0:F0}}" Margin="12,0,0,0"
+                                       Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="120,*,Auto">
+                            <TextBlock Grid.Column="0" Text="Behavior" Foreground="{DynamicResource TextSecondary}"/>
+                            <ProgressBar Grid.Column="1" Value="{Binding BehaviorScore}" Maximum="100" Height="6"
+                                         Foreground="{DynamicResource AccentBrush}"/>
+                            <TextBlock Grid.Column="2" Text="{Binding BehaviorScore, StringFormat={}{0:F0}}" Margin="12,0,0,0"
+                                       Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="120,*,Auto" Margin="0,8,0,0">
+                            <TextBlock Grid.Column="0" Text="Risk penalty" Foreground="{DynamicResource TextSecondary}"/>
+                            <ProgressBar Grid.Column="1" Value="{Binding RiskPenalty}" Maximum="100" Height="6"
+                                         Foreground="{DynamicResource TrustDenyBrush}"/>
+                            <TextBlock Grid.Column="2" Text="{Binding RiskPenalty, StringFormat=-{}{0:F0}}" Margin="12,0,0,0"
+                                       Foreground="{DynamicResource TrustDenyBrush}" FontWeight="SemiBold"/>
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,276 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AI_ZT_G.UI.ViewModels"
+             xmlns:icons="using:Material.Icons.Avalonia"
+             x:Class="AI_ZT_G.UI.Views.DocumentsView"
+             x:DataType="vm:DocumentsViewModel">
+
+    <Grid Background="{DynamicResource AppBackground}" RowDefinitions="Auto,*">
+
+        <!-- Top bar -->
+        <Border Grid.Row="0" Padding="24,14"
+                Background="{DynamicResource BgElevated}"
+                BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="0,0,0,1">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <Button Command="{Binding BackCommand}" Height="32" Width="32" Padding="0">
+                        <icons:MaterialIcon Kind="ArrowLeft" Width="16" Height="16"/>
+                    </Button>
+                    <icons:MaterialIcon Kind="FolderLockOutline" Width="22" Height="22"
+                                        Foreground="{DynamicResource AccentBrush}"/>
+                    <TextBlock Text="Documents" FontSize="16" FontWeight="SemiBold"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextPrimary}"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                    <Button Classes="Primary" Click="OnUploadClick" Height="32" Padding="12,0">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <icons:MaterialIcon Kind="CloudUploadOutline" Width="14" Height="14"/>
+                            <TextBlock Text="Upload" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Button>
+                    <StackPanel>
+                        <TextBlock Text="{Binding Username}" FontSize="13" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimary}" HorizontalAlignment="Right"/>
+                        <TextBlock FontSize="11" HorizontalAlignment="Right"
+                                   Foreground="{DynamicResource TextSecondary}">
+                            <Run Text="Clearance:"/>
+                            <Run Text="{Binding EmployeeClearance}" FontWeight="SemiBold"/>
+                            <Run Text=" · "/>
+                            <Run Text="{Binding EmployeeDepartment}"/>
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Body -->
+        <Grid Grid.Row="1" RowDefinitions="Auto,*">
+
+        <!-- Upload panel (streamed scan) -->
+        <Border Grid.Row="0" Classes="stream-card" Margin="24,16,24,0"
+                IsVisible="{Binding UploadPanelOpen}">
+            <StackPanel Spacing="14">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                    <icons:MaterialIcon Grid.Column="0" Kind="CloudUploadOutline" Width="18" Height="18"
+                                        VerticalAlignment="Center"
+                                        Foreground="{DynamicResource AccentBrush}"/>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" Margin="10,0,0,0"
+                                VerticalAlignment="Center">
+                        <TextBlock Text="Upload document" FontSize="13" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimary}"/>
+                        <TextBlock Text="{Binding UploadFileName}" FontSize="12"
+                                   FontFamily="JetBrains Mono,Cascadia Mono,Consolas,monospace"
+                                   Foreground="{DynamicResource TextSecondary}"/>
+                        <TextBlock Text="{Binding UploadFileSizeText}" FontSize="11"
+                                   Foreground="{DynamicResource TextTertiary}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <ProgressBar Grid.Column="2" Width="120" Height="2" IsIndeterminate="True"
+                                 IsVisible="{Binding ScanInProgress}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <Button Grid.Column="3" Content="Cancel" Command="{Binding CancelUploadCommand}" Height="28"/>
+                </Grid>
+
+                <!-- Step list — grows as IAsyncEnumerable yields -->
+                <ItemsControl ItemsSource="{Binding ScanRows}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="vm:ScanStepRow">
+                            <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,2">
+                                <icons:MaterialIcon Grid.Column="0" Width="16" Height="16"
+                                                    Kind="ProgressClock"
+                                                    IsVisible="{Binding IsRunning}"
+                                                    Foreground="{DynamicResource AccentBrush}"/>
+                                <icons:MaterialIcon Grid.Column="0" Width="16" Height="16"
+                                                    Kind="CheckCircleOutline"
+                                                    IsVisible="{Binding IsClean}"
+                                                    Foreground="{DynamicResource TrustAllowBrush}"/>
+                                <icons:MaterialIcon Grid.Column="0" Width="16" Height="16"
+                                                    Kind="AlertOutline"
+                                                    IsVisible="{Binding IsSuspicious}"
+                                                    Foreground="{DynamicResource TrustMfaBrush}"/>
+                                <icons:MaterialIcon Grid.Column="0" Width="16" Height="16"
+                                                    Kind="CloseCircleOutline"
+                                                    IsVisible="{Binding IsBlocked}"
+                                                    Foreground="{DynamicResource TrustDenyBrush}"/>
+                                <icons:MaterialIcon Grid.Column="0" Width="16" Height="16"
+                                                    Kind="MinusCircleOutline"
+                                                    IsVisible="{Binding IsSkipped}"
+                                                    Foreground="{DynamicResource TextTertiary}"/>
+                                <TextBlock Grid.Column="1" Text="{Binding Label}" FontSize="12" Margin="10,0,0,0"
+                                           VerticalAlignment="Center"
+                                           Foreground="{DynamicResource TextPrimary}"/>
+                                <TextBlock Grid.Column="2" Text="{Binding Detail}" FontSize="11"
+                                           FontFamily="JetBrains Mono,Cascadia Mono,Consolas,monospace"
+                                           Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Verdict card -->
+                <Border Classes="card-sm" IsVisible="{Binding VerdictVisible}">
+                    <StackPanel Spacing="10">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <icons:MaterialIcon Kind="CheckCircleOutline" Width="16" Height="16"
+                                                IsVisible="{Binding VerdictClean}"
+                                                Foreground="{DynamicResource TrustAllowBrush}"/>
+                            <icons:MaterialIcon Kind="AlertOutline" Width="16" Height="16"
+                                                IsVisible="{Binding VerdictSuspicious}"
+                                                Foreground="{DynamicResource TrustMfaBrush}"/>
+                            <icons:MaterialIcon Kind="CloseCircleOutline" Width="16" Height="16"
+                                                IsVisible="{Binding VerdictMalicious}"
+                                                Foreground="{DynamicResource TrustDenyBrush}"/>
+                            <TextBlock Text="Clean" FontSize="16" FontWeight="SemiBold"
+                                       IsVisible="{Binding VerdictClean}"
+                                       Foreground="{DynamicResource TrustAllowBrush}"/>
+                            <TextBlock Text="Suspicious" FontSize="16" FontWeight="SemiBold"
+                                       IsVisible="{Binding VerdictSuspicious}"
+                                       Foreground="{DynamicResource TrustMfaBrush}"/>
+                            <TextBlock Text="Malicious" FontSize="16" FontWeight="SemiBold"
+                                       IsVisible="{Binding VerdictMalicious}"
+                                       Foreground="{DynamicResource TrustDenyBrush}"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding VerdictFindings}" FontSize="11" TextWrapping="Wrap"
+                                   FontFamily="JetBrains Mono,Cascadia Mono,Consolas,monospace"
+                                   Foreground="{DynamicResource TextSecondary}"/>
+
+                        <!-- Clean → Title + Sensitivity + Submit form -->
+                        <StackPanel Spacing="10" IsVisible="{Binding UploadFormVisible}">
+                            <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                                <TextBox Grid.Column="0" Text="{Binding NewDocTitle, Mode=TwoWay}"
+                                         Watermark="Document title" Height="32"/>
+                                <ComboBox Grid.Column="1" ItemsSource="{Binding Sensitivities}"
+                                          SelectedItem="{Binding NewDocSensitivity, Mode=TwoWay}"
+                                          Width="140" Height="32" Margin="10,0,0,0"/>
+                            </Grid>
+                            <Button Classes="Primary"
+                                    Command="{Binding SubmitUploadCommand}"
+                                    Content="Submit to registry"
+                                    IsEnabled="{Binding !SubmitBusy}"
+                                    HorizontalAlignment="Right" Height="34" MinWidth="180"
+                                    FontWeight="SemiBold"/>
+                        </StackPanel>
+
+                        <!-- Suspicious / Malicious → blocked banner -->
+                        <Border IsVisible="{Binding !UploadFormVisible}"
+                                Padding="10" CornerRadius="6" BorderThickness="1"
+                                Background="{DynamicResource SurfaceBrush}"
+                                BorderBrush="{DynamicResource TrustDenyBrush}">
+                            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                                <icons:MaterialIcon Kind="ShieldOffOutline" Width="14" Height="14"
+                                                    Foreground="{DynamicResource TrustDenyBrush}"/>
+                                <TextBlock Text="Upload blocked · security team notified"
+                                           FontSize="12" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TrustDenyBrush}"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="24" ColumnDefinitions="1.5*,*">
+
+            <!-- Documents list -->
+            <Border Grid.Column="0" Margin="0,0,10,0" CornerRadius="10"
+                    Background="{DynamicResource CardGradient}"
+                    BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1"
+                    BoxShadow="0 1 2 #80000000, 0 2 6 #40000000">
+                <Grid RowDefinitions="Auto,*">
+                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="18,14">
+                        <TextBlock Grid.Column="0" Text="All documents" Classes="h2"
+                                   VerticalAlignment="Center"/>
+                        <Button Grid.Column="1" Command="{Binding LoadCommand}" Height="28">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <icons:MaterialIcon Kind="Refresh" Width="12" Height="12"/>
+                                <TextBlock Text="Refresh" FontSize="12"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                    <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding Documents}"
+                              SelectedItem="{Binding SelectedDocument}"
+                              IsReadOnly="True" AutoGenerateColumns="False"
+                              GridLinesVisibility="Horizontal" HeadersVisibility="Column"
+                              SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Title"       Binding="{Binding Title}"                Width="*"/>
+                            <DataGridTextColumn Header="Sensitivity" Binding="{Binding Sensitivity}"          Width="130"/>
+                            <DataGridTextColumn Header="Department"  Binding="{Binding OwnerDepartmentName}"  Width="140"/>
+                            <DataGridTextColumn Header="Created"     Binding="{Binding CreatedAtUtc, StringFormat=yyyy-MM-dd}" Width="110"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <!-- Detail pane -->
+            <Border Grid.Column="1" Classes="card" Margin="10,0,0,0">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="PREVIEW" Classes="label"/>
+                    <StackPanel IsVisible="{Binding SelectedDocument, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                Spacing="12">
+                        <TextBlock Text="{Binding SelectedDocument.Title}"
+                                   FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource TextPrimary}"/>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Border Background="{DynamicResource SurfaceElevated}"
+                                    CornerRadius="4" Padding="8,2">
+                                <TextBlock Text="{Binding SelectedDocument.Sensitivity}"
+                                           FontSize="11"
+                                           Foreground="{DynamicResource TrustMfaBrush}"/>
+                            </Border>
+                            <TextBlock Text="{Binding SelectedDocument.OwnerDepartmentName}"
+                                       FontSize="11" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextSecondary}"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Text="Select a document — every open re-evaluates through the PEP (Zero Trust)."
+                               IsVisible="{Binding SelectedDocument, Converter={x:Static ObjectConverters.IsNull}}"
+                               FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}"/>
+
+                    <!-- PEP decision card: Allow / MFA / Deny -->
+                    <Border Classes="card-sm" IsVisible="{Binding DecisionVisible}">
+                        <StackPanel Spacing="8">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <icons:MaterialIcon Kind="ShieldKeyOutline" Width="14" Height="14"
+                                                    Foreground="{DynamicResource AccentBrush}"/>
+                                <TextBlock Text="PEP re-evaluation" FontSize="11" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextSecondary}"/>
+
+                                <Border Classes="pill allow"
+                                        IsVisible="{Binding DecisionAllow}">
+                                    <TextBlock Text="{Binding DecisionText}"/>
+                                </Border>
+                                <Border Classes="pill mfa"
+                                        IsVisible="{Binding DecisionMfa}">
+                                    <TextBlock Text="{Binding DecisionText}"/>
+                                </Border>
+                                <Border Classes="pill deny"
+                                        IsVisible="{Binding DecisionDeny}">
+                                    <TextBlock Text="{Binding DecisionText}"/>
+                                </Border>
+
+                                <TextBlock FontSize="11"
+                                           IsVisible="{Binding HasTrustScore}"
+                                           VerticalAlignment="Center"
+                                           Foreground="{DynamicResource TextSecondary}">
+                                    <Run Text="trust "/>
+                                    <Run Text="{Binding DecisionTrustScore, StringFormat={}{0:F1}}" FontWeight="SemiBold"/>
+                                </TextBlock>
+                            </StackPanel>
+
+                            <TextBlock Text="{Binding DecisionMessage}"
+                                       FontSize="12" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="{Binding DecisionReasoning}"
+                                       FontSize="10" TextWrapping="Wrap"
+                                       FontFamily="JetBrains Mono,Cascadia Mono,Consolas,monospace"
+                                       Foreground="{DynamicResource TextTertiary}"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,75 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AI_ZT_G.UI.ViewModels"
+             xmlns:icons="using:Material.Icons.Avalonia"
+             xmlns:oxy="http://oxyplot.org/avalonia"
+             x:Class="AI_ZT_G.UI.Views.Admin.AnomalyEventsView"
+             x:DataType="vm:AnomalyEventsViewModel">
+
+    <ScrollViewer>
+        <Grid Margin="24" RowDefinitions="Auto,Auto,*">
+
+            <!-- Filter bar -->
+            <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,Auto,*,Auto" Margin="0,0,0,20">
+                <TextBlock Grid.Column="0" Text="Anomaly Events" Classes="h1" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10"
+                            VerticalAlignment="Center" Margin="24,0,0,0">
+                    <TextBlock Text="SEVERITY" Classes="label" VerticalAlignment="Center"/>
+                    <ComboBox ItemsSource="{Binding Severities}"
+                              SelectedItem="{Binding SelectedSeverity}" Width="130" Height="34"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10"
+                            VerticalAlignment="Center" Margin="16,0,0,0">
+                    <TextBlock Text="KIND" Classes="label" VerticalAlignment="Center"/>
+                    <ComboBox ItemsSource="{Binding Kinds}"
+                              SelectedItem="{Binding SelectedKind}" Width="170" Height="34"/>
+                </StackPanel>
+                <Button Grid.Column="4" Command="{Binding LoadCommand}" Height="34">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <icons:MaterialIcon Kind="Refresh" Width="14" Height="14"/>
+                        <TextBlock Text="Refresh"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <!-- Donut -->
+            <Border Grid.Row="1" Classes="card" Margin="0,0,0,16" Height="260" Padding="18">
+                <Grid RowDefinitions="Auto,*">
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+                        <TextBlock Text="By kind" Classes="h2"/>
+                        <TextBlock FontSize="11" Foreground="{DynamicResource TextTertiary}"
+                                   VerticalAlignment="Center">
+                            <Run Text="("/>
+                            <Run Text="{Binding TotalCount}"/>
+                            <Run Text="events)"/>
+                        </TextBlock>
+                    </StackPanel>
+                    <oxy:PlotView Grid.Row="1" Model="{Binding KindDonut}" Background="Transparent"/>
+                </Grid>
+            </Border>
+
+            <!-- DataGrid -->
+            <Border Grid.Row="2" Padding="0" CornerRadius="10" Height="500"
+                    Background="{DynamicResource CardGradient}"
+                    BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1"
+                    BoxShadow="0 1 2 #80000000, 0 2 6 #40000000">
+                <DataGrid ItemsSource="{Binding Rows}"
+                          IsReadOnly="True"
+                          GridLinesVisibility="Horizontal"
+                          HeadersVisibility="Column"
+                          CanUserSortColumns="True"
+                          AutoGenerateColumns="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Detected (UTC)" Binding="{Binding DetectedAtUtc, StringFormat=yyyy-MM-dd HH:mm:ss}" Width="180"/>
+                        <DataGridTextColumn Header="Kind"      Binding="{Binding Kind}"     Width="130"/>
+                        <DataGridTextColumn Header="Severity"  Binding="{Binding Severity}" Width="100"/>
+                        <DataGridTextColumn Header="Source IP" Binding="{Binding SourceIp}" Width="140"/>
+                        <DataGridTextColumn Header="User"      Binding="{Binding Username}" Width="180"/>
+                        <DataGridTextColumn Header="Evidence"  Binding="{Binding Evidence}" Width="*"/>
+                        <DataGridCheckBoxColumn Header="Resolved" Binding="{Binding IsResolved}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

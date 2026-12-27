@@ -1,0 +1,172 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AI_ZT_G.UI.ViewModels"
+             xmlns:icons="using:Material.Icons.Avalonia"
+             x:Class="AI_ZT_G.UI.Views.Admin.IpScannerView"
+             x:DataType="vm:IpScannerViewModel">
+
+    <ScrollViewer>
+        <Grid Margin="24" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+
+            <!-- Header -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="14" Margin="0,0,0,20">
+                <icons:MaterialIcon Kind="MagnifyScan" Width="22" Height="22"
+                                    Foreground="{DynamicResource AccentHover}"/>
+                <TextBlock Text="IP Scanner" Classes="h1" VerticalAlignment="Center"/>
+                <TextBlock Text="Hostname · Ping · Port scan · Threat intel"
+                           FontSize="12" VerticalAlignment="Center"
+                           Foreground="{DynamicResource TextTertiary}"/>
+            </StackPanel>
+
+            <!-- Form -->
+            <Border Grid.Row="1" Classes="card" Margin="0,0,0,16">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBox Grid.Column="0" Text="{Binding Query, Mode=TwoWay}"
+                             Watermark="host name or IP (e.g. 8.8.8.8 or example.com)"
+                             IsEnabled="{Binding !IsBusy}" Height="38"/>
+                    <Button Grid.Column="1" Content="Scan" Classes="Primary" Margin="10,0,0,0"
+                            Command="{Binding ScanCommand}" Height="38" MinWidth="100"
+                            FontWeight="SemiBold"/>
+                </Grid>
+            </Border>
+
+            <ProgressBar Grid.Row="2" IsIndeterminate="True"
+                         IsVisible="{Binding IsBusy}" Height="2" Margin="0,0,0,16"/>
+
+            <!-- Hostname result -->
+            <Border Grid.Row="3" Classes="card" Margin="0,0,0,12"
+                    IsVisible="{Binding HostnameInfo, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <StackPanel Spacing="6">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <icons:MaterialIcon Kind="Dns" Width="16" Height="16"
+                                            Foreground="{DynamicResource AccentBrush}"/>
+                        <TextBlock Text="Hostname resolution" FontSize="13" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimary}"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding HostnameInfo}" FontSize="12"
+                               FontFamily="Cascadia Mono,JetBrains Mono,Consolas,monospace"
+                               Foreground="{DynamicResource TextPrimary}"/>
+                    <TextBlock Text="{Binding AddressList}" FontSize="11"
+                               FontFamily="Cascadia Mono,JetBrains Mono,Consolas,monospace"
+                               Foreground="{DynamicResource TextSecondary}"
+                               IsVisible="{Binding AddressList, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Ping + Threat side by side -->
+            <Grid Grid.Row="4" ColumnDefinitions="*,*" Margin="0,0,0,12">
+                <Border Grid.Column="0" Classes="card" Margin="0,0,8,0"
+                        IsVisible="{Binding PingInfo, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <icons:MaterialIcon Width="16" Height="16"
+                                                Kind="AccessPointCheck"
+                                                IsVisible="{Binding PingSuccess}"
+                                                Foreground="{DynamicResource TrustAllowBrush}"/>
+                            <icons:MaterialIcon Width="16" Height="16"
+                                                Kind="AccessPointRemove"
+                                                IsVisible="{Binding !PingSuccess}"
+                                                Foreground="{DynamicResource TrustDenyBrush}"/>
+                            <TextBlock Text="Ping" FontSize="13" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimary}"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding PingInfo}" FontSize="12"
+                                   FontFamily="Cascadia Mono,JetBrains Mono,Consolas,monospace"
+                                   Foreground="{DynamicResource TextPrimary}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Classes="card" Margin="8,0,0,0"
+                        IsVisible="{Binding ThreatInfo, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <icons:MaterialIcon Width="16" Height="16"
+                                                Kind="ShieldAlertOutline"
+                                                IsVisible="{Binding IsThreat}"
+                                                Foreground="{DynamicResource TrustDenyBrush}"/>
+                            <icons:MaterialIcon Width="16" Height="16"
+                                                Kind="ShieldCheckOutline"
+                                                IsVisible="{Binding !IsThreat}"
+                                                Foreground="{DynamicResource TrustAllowBrush}"/>
+                            <TextBlock Text="Threat intelligence" FontSize="13" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimary}"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding ThreatInfo}" FontSize="12" TextWrapping="Wrap"
+                                   FontFamily="Cascadia Mono,JetBrains Mono,Consolas,monospace"
+                                   Foreground="{DynamicResource TextPrimary}"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- AI Assessment (5th card) -->
+            <Border Grid.Row="5" Classes="card" Margin="0,0,0,12"
+                    IsVisible="{Binding AiAssessmentVisible}">
+                <StackPanel Spacing="8">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+                            <icons:MaterialIcon Kind="Brain" Width="16" Height="16"
+                                                Foreground="{DynamicResource TrustMfaBrush}"/>
+                            <TextBlock Text="AI Assessment" FontSize="13" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimary}"/>
+                        </StackPanel>
+                        <Border Grid.Column="2" Classes="pill allow"
+                                IsVisible="{Binding AiModelActive}">
+                            <TextBlock Text="ACTIVE"/>
+                        </Border>
+                        <Border Grid.Column="2" Classes="pill deny"
+                                IsVisible="{Binding !AiModelActive}">
+                            <TextBlock Text="OFFLINE"/>
+                        </Border>
+                    </Grid>
+
+                    <TextBlock Text="{Binding AiVerdict}" FontSize="18" FontWeight="SemiBold"
+                               IsVisible="{Binding AiVerdictBenign}"
+                               Foreground="{DynamicResource TrustAllowBrush}"/>
+                    <TextBlock Text="{Binding AiVerdict}" FontSize="18" FontWeight="SemiBold"
+                               IsVisible="{Binding AiVerdictSuspicious}"
+                               Foreground="{DynamicResource TrustMfaBrush}"/>
+                    <TextBlock Text="{Binding AiVerdict}" FontSize="18" FontWeight="SemiBold"
+                               IsVisible="{Binding AiVerdictAnomalous}"
+                               Foreground="{DynamicResource TrustDenyBrush}"/>
+                    <TextBlock Text="{Binding AiVerdict}" FontSize="18" FontStyle="Italic"
+                               IsVisible="{Binding AiVerdictUnknown}"
+                               Foreground="{DynamicResource TextSecondary}"/>
+
+                    <TextBlock Text="{Binding AiReasoningLine}" FontSize="11" TextWrapping="Wrap"
+                               FontFamily="JetBrains Mono,Cascadia Mono,Consolas,monospace"
+                               Foreground="{DynamicResource TextSecondary}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Open ports -->
+            <Border Grid.Row="6" Classes="card" Padding="18" Height="280"
+                    IsVisible="{Binding PortsScanned, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <Grid RowDefinitions="Auto,*">
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,8">
+                        <icons:MaterialIcon Kind="Radar" Width="16" Height="16"
+                                            Foreground="{DynamicResource TrustMfaBrush}"/>
+                        <TextBlock Text="Open ports" FontSize="13" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimary}"/>
+                        <TextBlock FontSize="11" Foreground="{DynamicResource TextSecondary}"
+                                   VerticalAlignment="Center">
+                            <Run Text="("/>
+                            <Run Text="{Binding PortsOpen}" FontWeight="SemiBold"/>
+                            <Run Text="of"/>
+                            <Run Text="{Binding PortsScanned}"/>
+                            <Run Text="scanned)"/>
+                        </TextBlock>
+                    </StackPanel>
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding OpenPorts}"
+                              IsReadOnly="True" AutoGenerateColumns="False"
+                              GridLinesVisibility="Horizontal" HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Host" Binding="{Binding Host}" Width="220"/>
+                            <DataGridTextColumn Header="Port" Binding="{Binding Port}" Width="100"/>
+                            <DataGridTextColumn Header="Elapsed (ms)" Binding="{Binding ElapsedMs}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,63 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AI_ZT_G.UI.ViewModels"
+             xmlns:icons="using:Material.Icons.Avalonia"
+             x:Class="AI_ZT_G.UI.Views.LoginView"
+             x:DataType="vm:LoginViewModel">
+
+    <Grid Background="{DynamicResource AppBackground}">
+        <Border HorizontalAlignment="Center" VerticalAlignment="Center"
+                Width="440" Padding="36,32"
+                Background="{DynamicResource CardGradient}"
+                BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1"
+                CornerRadius="14" BoxShadow="0 1 2 #80000000, 0 24 60 0 #66000000">
+
+            <StackPanel Spacing="22">
+                <StackPanel Spacing="10" HorizontalAlignment="Center">
+                    <Grid Width="64" Height="64" HorizontalAlignment="Center">
+                        <Ellipse Stroke="{DynamicResource AccentBrush}" StrokeThickness="2"
+                                 Fill="{DynamicResource AccentOverlay10}"/>
+                        <Ellipse Width="36" Height="36" Stroke="{DynamicResource AccentHover}" StrokeThickness="1.5"
+                                 HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Ellipse Width="12" Height="12" Fill="{DynamicResource AccentBrush}"
+                                 HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                    <TextBlock Text="AI-ZT-G" Classes="display"
+                               HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                    <TextBlock Text="ZERO TRUST GATEWAY" Classes="section-title"
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Text="USERNAME" Classes="label"/>
+                    <TextBox Text="{Binding Username, Mode=TwoWay}"
+                             Watermark="e.g. noor.albaghdadi.1"
+                             IsEnabled="{Binding !IsBusy}" Height="38"/>
+                </StackPanel>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Text="PASSWORD" Classes="label"/>
+                    <TextBox Text="{Binding Password, Mode=TwoWay}"
+                             PasswordChar="•" RevealPassword="False"
+                             Watermark="Enter password"
+                             IsEnabled="{Binding !IsBusy}" Height="38"/>
+                </StackPanel>
+
+                <TextBlock Text="{Binding ErrorMessage}"
+                           IsVisible="{Binding ErrorMessage, Converter={x:Static ObjectConverters.IsNotNull}}"
+                           Foreground="{DynamicResource TrustDenyBrush}"
+                           FontSize="12" TextWrapping="Wrap"/>
+
+                <Button Content="Sign in" Classes="Primary"
+                        Command="{Binding LoginCommand}"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Height="42" FontWeight="SemiBold"/>
+
+                <ProgressBar IsIndeterminate="True"
+                             IsVisible="{Binding IsBusy}"
+                             Height="2"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

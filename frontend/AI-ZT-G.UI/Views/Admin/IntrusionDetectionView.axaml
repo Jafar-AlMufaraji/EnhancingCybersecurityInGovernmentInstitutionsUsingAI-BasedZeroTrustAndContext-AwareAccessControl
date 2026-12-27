@@ -1,0 +1,121 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AI_ZT_G.UI.ViewModels"
+             xmlns:icons="using:Material.Icons.Avalonia"
+             x:Class="AI_ZT_G.UI.Views.Admin.IntrusionDetectionView"
+             x:DataType="vm:IntrusionDetectionViewModel">
+
+    <Grid Margin="24" RowDefinitions="Auto,Auto,Auto,*">
+
+        <!-- Header + run button -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,20">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+                <icons:MaterialIcon Kind="ShieldSearch" Width="22" Height="22"
+                                    Foreground="{DynamicResource DenyFg}"/>
+                <TextBlock Text="Intrusion Detection" Classes="h1" VerticalAlignment="Center"/>
+                <TextBlock FontSize="11" Foreground="{DynamicResource TextTertiary}"
+                           VerticalAlignment="Center"
+                           IsVisible="{Binding LastRunUtc, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <Run Text=" · last run"/>
+                    <Run Text="{Binding LastRunUtc, StringFormat=HH:mm:ss}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}"/>
+                    <Run Text="UTC"/>
+                </TextBlock>
+            </StackPanel>
+            <Button Grid.Column="1" Classes="Primary"
+                    Command="{Binding RunNowCommand}" Height="36" MinWidth="160">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <icons:MaterialIcon Kind="Play" Width="14" Height="14"/>
+                    <TextBlock Text="Run IDS now" FontWeight="SemiBold"/>
+                </StackPanel>
+            </Button>
+        </Grid>
+
+        <!-- KPI strip (5 detectors) -->
+        <UniformGrid Grid.Row="1" Columns="5" Rows="1" Margin="0,0,0,16">
+            <Border Classes="kpi-card" Margin="0,0,5,0">
+                <StackPanel Spacing="10">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <icons:MaterialIcon Kind="LockAlertOutline" Width="14" Height="14"
+                                            Foreground="{DynamicResource DenyFg}"/>
+                        <TextBlock Text="BRUTE FORCE" Classes="label"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding BruteForceCount}" Classes="kpi" FontSize="30"
+                               Foreground="{DynamicResource DenyFg}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="kpi-card" Margin="3,0">
+                <StackPanel Spacing="10">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <icons:MaterialIcon Kind="Radar" Width="14" Height="14"
+                                            Foreground="{DynamicResource MfaFg}"/>
+                        <TextBlock Text="PORT SCAN" Classes="label"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding PortScanCount}" Classes="kpi" FontSize="30"
+                               Foreground="{DynamicResource MfaFg}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="kpi-card" Margin="3,0">
+                <StackPanel Spacing="10">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <icons:MaterialIcon Kind="ChartLine" Width="14" Height="14"
+                                            Foreground="{DynamicResource AccentHover}"/>
+                        <TextBlock Text="UNUSUAL TRAFFIC" Classes="label"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding UnusualTrafficCount}" Classes="kpi" FontSize="30"
+                               Foreground="{DynamicResource AccentHover}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="kpi-card" Margin="3,0">
+                <StackPanel Spacing="10">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <icons:MaterialIcon Kind="Brain" Width="14" Height="14"
+                                            Foreground="{DynamicResource MfaFg}"/>
+                        <TextBlock Text="ML ANOMALY" Classes="label"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding MlAnomalyCount}" Classes="kpi" FontSize="30"
+                               Foreground="{DynamicResource MfaFg}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="kpi-card" Margin="5,0,0,0">
+                <StackPanel Spacing="10">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <icons:MaterialIcon Kind="AlertOctagonOutline" Width="14" Height="14"
+                                            Foreground="{DynamicResource TextPrimary}"/>
+                        <TextBlock Text="TOTAL · THIS RUN" Classes="label"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding TotalAlerts}" Classes="kpi" FontSize="30"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- Busy bar -->
+        <ProgressBar Grid.Row="2" IsIndeterminate="True"
+                     IsVisible="{Binding IsBusy}" Height="2" Margin="0,0,0,8"/>
+
+        <!-- Events grid -->
+        <Border Grid.Row="3" Classes="card" Padding="18">
+            <Grid RowDefinitions="Auto,*">
+                <TextBlock Grid.Row="0" Text="Recent intrusion events · 4 detectors (rules + ML)"
+                           Classes="h2" Margin="0,0,0,12"/>
+                <DataGrid Grid.Row="1" ItemsSource="{Binding Events}"
+                          IsReadOnly="True" AutoGenerateColumns="False"
+                          GridLinesVisibility="Horizontal" HeadersVisibility="Column"
+                          CanUserSortColumns="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Detected (UTC)" Binding="{Binding DetectedAtUtc, StringFormat=yyyy-MM-dd HH:mm:ss}" Width="180"/>
+                        <DataGridTextColumn Header="Kind"      Binding="{Binding Kind}"     Width="130"/>
+                        <DataGridTextColumn Header="Severity"  Binding="{Binding Severity}" Width="100"/>
+                        <DataGridTextColumn Header="Source IP" Binding="{Binding SourceIp}" Width="140"/>
+                        <DataGridTextColumn Header="User"      Binding="{Binding Username}" Width="180"/>
+                        <DataGridTextColumn Header="Evidence"  Binding="{Binding Evidence}" Width="*"/>
+                        <DataGridCheckBoxColumn Header="Resolved" Binding="{Binding IsResolved}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

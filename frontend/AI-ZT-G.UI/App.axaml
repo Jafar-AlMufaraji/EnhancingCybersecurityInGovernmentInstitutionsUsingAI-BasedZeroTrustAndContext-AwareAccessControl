@@ -1,0 +1,138 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:semi="https://irihi.tech/semi"
+             xmlns:local="using:AI_ZT_G.UI"
+             x:Class="AI_ZT_G.UI.App"
+             RequestedThemeVariant="Dark">
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <FluentTheme/>
+        <semi:SemiTheme Locale="en-US"/>
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+        <StyleInclude Source="avares://AI-ZT-G.UI/Styles/AppStyles.axaml"/>
+    </Application.Styles>
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <FontFamily x:Key="AppFont">Segoe UI Variable,Segoe UI,Inter,Ubuntu,DejaVu Sans,system-ui,sans-serif</FontFamily>
+            <FontFamily x:Key="MonoFont">JetBrains Mono,Cascadia Mono,Consolas,monospace</FontFamily>
+            <ResourceDictionary.ThemeDictionaries>
+
+                <!-- ============================ DARK (canonical — 2026-04 refresh) ============================ -->
+                <ResourceDictionary x:Key="Dark">
+
+                    <!-- Backgrounds (3 tiers) -->
+                    <SolidColorBrush x:Key="AppBackground"     Color="#07070A"/>
+                    <SolidColorBrush x:Key="BgBase"            Color="#0C0C10"/>
+                    <SolidColorBrush x:Key="BgElevated"        Color="#121218"/>
+
+                    <!-- Surfaces (3 tiers, used by cards) -->
+                    <SolidColorBrush x:Key="Surface1"          Color="#14141A"/>
+                    <SolidColorBrush x:Key="Surface2"          Color="#1C1C23"/>
+                    <SolidColorBrush x:Key="Surface3"          Color="#24242C"/>
+                    <SolidColorBrush x:Key="SurfaceBrush"      Color="#14141A"/>
+                    <SolidColorBrush x:Key="SurfaceElevated"   Color="#1C1C23"/>
+
+                    <LinearGradientBrush x:Key="CardGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Color="#16161D" Offset="0"/>
+                        <GradientStop Color="#111117" Offset="1"/>
+                    </LinearGradientBrush>
+
+                    <!-- Borders / dividers -->
+                    <SolidColorBrush x:Key="BorderSubtle"      Color="#1F1F26"/>
+                    <SolidColorBrush x:Key="BorderDefault"     Color="#2A2A33"/>
+                    <SolidColorBrush x:Key="BorderStrong"      Color="#3A3A45"/>
+                    <SolidColorBrush x:Key="DividerHairline"   Color="#17171D"/>
+                    <SolidColorBrush x:Key="DividerBrush"      Color="#1F1F26"/>
+                    <SolidColorBrush x:Key="InnerHighlight"    Color="#FFFFFF" Opacity="0.06"/>
+
+                    <!-- Text (all body tokens AA on Surface1 #14141A) -->
+                    <SolidColorBrush x:Key="TextPrimary"       Color="#F5F5F7"/>
+                    <SolidColorBrush x:Key="TextSecondary"     Color="#9A9AA5"/>
+                    <SolidColorBrush x:Key="TextTertiary"      Color="#6B6B75"/>
+                    <SolidColorBrush x:Key="TextDisabled"      Color="#4B4B55"/>
+
+                    <!-- Accent (Geist blue) -->
+                    <SolidColorBrush x:Key="AccentBrush"       Color="#3B82F6"/>
+                    <SolidColorBrush x:Key="AccentHover"       Color="#60A5FA"/>
+                    <SolidColorBrush x:Key="AccentMuted"       Color="#1E3A8A"/>
+                    <SolidColorBrush x:Key="AccentFg"          Color="#E0ECFF"/>
+                    <SolidColorBrush x:Key="AccentOverlay10"   Color="#3B82F6" Opacity="0.10"/>
+
+                    <!-- Semantic colors — solid + overlay + foreground tint -->
+                    <SolidColorBrush x:Key="TrustAllowBrush"   Color="#22C55E"/>
+                    <SolidColorBrush x:Key="TrustMfaBrush"     Color="#F59E0B"/>
+                    <SolidColorBrush x:Key="TrustDenyBrush"    Color="#EF4444"/>
+                    <SolidColorBrush x:Key="InfoBrush"         Color="#38BDF8"/>
+
+                    <SolidColorBrush x:Key="AllowOverlay"      Color="#22C55E" Opacity="0.10"/>
+                    <SolidColorBrush x:Key="AllowFg"           Color="#86EFAC"/>
+                    <SolidColorBrush x:Key="AllowBorder"       Color="#22C55E" Opacity="0.30"/>
+
+                    <SolidColorBrush x:Key="MfaOverlay"        Color="#F59E0B" Opacity="0.10"/>
+                    <SolidColorBrush x:Key="MfaFg"             Color="#FCD34D"/>
+                    <SolidColorBrush x:Key="MfaBorder"         Color="#F59E0B" Opacity="0.30"/>
+
+                    <SolidColorBrush x:Key="DenyOverlay"       Color="#EF4444" Opacity="0.10"/>
+                    <SolidColorBrush x:Key="DenyFg"            Color="#FCA5A5"/>
+                    <SolidColorBrush x:Key="DenyBorder"        Color="#EF4444" Opacity="0.30"/>
+
+                    <SolidColorBrush x:Key="InfoOverlay"       Color="#38BDF8" Opacity="0.10"/>
+                    <SolidColorBrush x:Key="InfoFg"            Color="#93C5FD"/>
+                    <SolidColorBrush x:Key="InfoBorder"        Color="#38BDF8" Opacity="0.30"/>
+                </ResourceDictionary>
+
+                <!-- ============================ LIGHT (fallback) ============================ -->
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="AppBackground"     Color="#FAFAFA"/>
+                    <SolidColorBrush x:Key="BgBase"            Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="BgElevated"        Color="#F4F4F5"/>
+                    <SolidColorBrush x:Key="Surface1"          Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="Surface2"          Color="#F9F9FB"/>
+                    <SolidColorBrush x:Key="Surface3"          Color="#F4F4F5"/>
+                    <SolidColorBrush x:Key="SurfaceBrush"      Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="SurfaceElevated"   Color="#F4F4F5"/>
+                    <LinearGradientBrush x:Key="CardGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Color="#FFFFFF" Offset="0"/>
+                        <GradientStop Color="#F9F9FB" Offset="1"/>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="BorderSubtle"      Color="#E4E4E7"/>
+                    <SolidColorBrush x:Key="BorderDefault"     Color="#D4D4D8"/>
+                    <SolidColorBrush x:Key="BorderStrong"      Color="#A1A1AA"/>
+                    <SolidColorBrush x:Key="DividerHairline"   Color="#EFEFF1"/>
+                    <SolidColorBrush x:Key="DividerBrush"      Color="#E4E4E7"/>
+                    <SolidColorBrush x:Key="InnerHighlight"    Color="#FFFFFF" Opacity="0.6"/>
+                    <SolidColorBrush x:Key="TextPrimary"       Color="#0A0A0B"/>
+                    <SolidColorBrush x:Key="TextSecondary"     Color="#52525B"/>
+                    <SolidColorBrush x:Key="TextTertiary"      Color="#71717A"/>
+                    <SolidColorBrush x:Key="TextDisabled"      Color="#A1A1AA"/>
+                    <SolidColorBrush x:Key="AccentBrush"       Color="#2563EB"/>
+                    <SolidColorBrush x:Key="AccentHover"       Color="#3B82F6"/>
+                    <SolidColorBrush x:Key="AccentMuted"       Color="#DBEAFE"/>
+                    <SolidColorBrush x:Key="AccentFg"          Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="AccentOverlay10"   Color="#2563EB" Opacity="0.10"/>
+                    <SolidColorBrush x:Key="TrustAllowBrush"   Color="#16A34A"/>
+                    <SolidColorBrush x:Key="TrustMfaBrush"     Color="#D97706"/>
+                    <SolidColorBrush x:Key="TrustDenyBrush"    Color="#DC2626"/>
+                    <SolidColorBrush x:Key="InfoBrush"         Color="#0284C7"/>
+                    <SolidColorBrush x:Key="AllowOverlay"      Color="#16A34A" Opacity="0.12"/>
+                    <SolidColorBrush x:Key="AllowFg"           Color="#15803D"/>
+                    <SolidColorBrush x:Key="AllowBorder"       Color="#16A34A" Opacity="0.30"/>
+                    <SolidColorBrush x:Key="MfaOverlay"        Color="#D97706" Opacity="0.12"/>
+                    <SolidColorBrush x:Key="MfaFg"             Color="#B45309"/>
+                    <SolidColorBrush x:Key="MfaBorder"         Color="#D97706" Opacity="0.30"/>
+                    <SolidColorBrush x:Key="DenyOverlay"       Color="#DC2626" Opacity="0.12"/>
+                    <SolidColorBrush x:Key="DenyFg"            Color="#B91C1C"/>
+                    <SolidColorBrush x:Key="DenyBorder"        Color="#DC2626" Opacity="0.30"/>
+                    <SolidColorBrush x:Key="InfoOverlay"       Color="#0284C7" Opacity="0.12"/>
+                    <SolidColorBrush x:Key="InfoFg"            Color="#0369A1"/>
+                    <SolidColorBrush x:Key="InfoBorder"        Color="#0284C7" Opacity="0.30"/>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

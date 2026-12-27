@@ -1,0 +1,120 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AI_ZT_G.UI.ViewModels"
+             xmlns:icons="using:Material.Icons.Avalonia"
+             xmlns:oxy="http://oxyplot.org/avalonia"
+             x:Class="AI_ZT_G.UI.Views.SecurityDashboardView"
+             x:DataType="vm:SecurityDashboardViewModel">
+
+    <ScrollViewer>
+        <Grid Margin="24" RowDefinitions="Auto,Auto,Auto,Auto">
+
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,20">
+                <TextBlock Grid.Column="0" Text="Security Dashboard" Classes="h1"/>
+                <Button Grid.Column="1" Command="{Binding LoadCommand}" Height="34">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <icons:MaterialIcon Kind="Refresh" Width="14" Height="14"/>
+                        <TextBlock Text="Refresh"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <!-- KPI strip -->
+            <UniformGrid Grid.Row="1" Columns="4" Rows="1" Margin="0,0,0,20">
+                <Border Classes="kpi-card" Margin="0,0,8,0">
+                    <StackPanel Spacing="10">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <icons:MaterialIcon Kind="AccessPoint" Width="14" Height="14"
+                                                Foreground="{DynamicResource AccentBrush}"/>
+                            <TextBlock Text="REQUESTS · 24H" Classes="label"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding TotalRequests24h}" Classes="kpi"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="kpi-card" Margin="4,0">
+                    <StackPanel Spacing="10">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <icons:MaterialIcon Kind="CellphoneKey" Width="14" Height="14"
+                                                Foreground="{DynamicResource MfaFg}"/>
+                            <TextBlock Text="MFA RATE" Classes="label"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="{Binding MfaRatePercent, StringFormat={}{0:F1}}" Classes="kpi"
+                                       Foreground="{DynamicResource MfaFg}"/>
+                            <TextBlock Text="%" FontSize="20" VerticalAlignment="Bottom" Margin="0,0,0,6"
+                                       Foreground="{DynamicResource TextSecondary}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="kpi-card" Margin="4,0">
+                    <StackPanel Spacing="10">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <icons:MaterialIcon Kind="ShieldOffOutline" Width="14" Height="14"
+                                                Foreground="{DynamicResource DenyFg}"/>
+                            <TextBlock Text="DENIES · 24H" Classes="label"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding Denies24h}" Classes="kpi"
+                                   Foreground="{DynamicResource DenyFg}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="kpi-card" Margin="8,0,0,0">
+                    <StackPanel Spacing="10">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <icons:MaterialIcon Kind="AlertCircleOutline" Width="14" Height="14"
+                                                Foreground="{DynamicResource DenyFg}"/>
+                            <TextBlock Text="ACTIVE ANOMALIES" Classes="label"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding ActiveAnomalies}" Classes="kpi"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Charts row -->
+            <Grid Grid.Row="2" ColumnDefinitions="2*,*" Margin="0,0,0,20" Height="300">
+                <Border Grid.Column="0" Classes="card" Margin="0,0,10,0" Padding="18">
+                    <Grid RowDefinitions="Auto,*">
+                        <TextBlock Grid.Row="0" Text="Access requests per hour · last 24h" Classes="h2"
+                                   Margin="0,0,0,10"/>
+                        <oxy:PlotView Grid.Row="1" Model="{Binding TimeSeriesPlot}"
+                                      Background="Transparent"/>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1" Classes="card" Margin="10,0,0,0" Padding="18">
+                    <Grid RowDefinitions="Auto,*">
+                        <TextBlock Grid.Row="0" Text="Decision distribution" Classes="h2"
+                                   Margin="0,0,0,10"/>
+                        <oxy:PlotView Grid.Row="1" Model="{Binding DecisionDonutPlot}"
+                                      Background="Transparent"/>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Recent events grid -->
+            <Border Grid.Row="3" Classes="card" Height="360" Padding="18">
+                <Grid RowDefinitions="Auto,*">
+                    <TextBlock Grid.Row="0" Text="Recent access requests" Classes="h2"
+                               Margin="0,0,0,12"/>
+                    <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding RecentRequests}"
+                              IsReadOnly="True"
+                              GridLinesVisibility="Horizontal"
+                              HeadersVisibility="Column"
+                              CanUserSortColumns="True"
+                              AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Time (UTC)" Binding="{Binding TimestampUtc, StringFormat=HH:mm:ss}" Width="110"/>
+                            <DataGridTextColumn Header="User"       Binding="{Binding Username}"  Width="180"/>
+                            <DataGridTextColumn Header="Decision"   Binding="{Binding Decision}"  Width="100"/>
+                            <DataGridTextColumn Header="Trust"      Binding="{Binding TrustScore, StringFormat={}{0:F1}}" MinWidth="110"/>
+                            <DataGridTextColumn Header="Client IP"  Binding="{Binding ClientIp}"  Width="140"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,303 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AI_ZT_G.UI.ViewModels"
+             xmlns:icons="using:Material.Icons.Avalonia"
+             xmlns:oxy="http://oxyplot.org/avalonia"
+             x:Class="AI_ZT_G.UI.Views.Admin.AiInsightsView"
+             x:DataType="vm:AiInsightsViewModel">
+
+    <ScrollViewer>
+        <Grid Margin="24" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+
+            <!-- Header -->
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,22">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+                    <icons:MaterialIcon Kind="Brain" Width="26" Height="26"
+                                        Foreground="{DynamicResource AccentHover}"/>
+                    <TextBlock Text="AI Insights" Classes="h1" VerticalAlignment="Center"/>
+                    <TextBlock Text="Two models · ML activity · Top anomalies"
+                               FontSize="12" VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextTertiary}"/>
+                </StackPanel>
+                <Button Grid.Column="1" Command="{Binding LoadCommand}" Height="34">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <icons:MaterialIcon Kind="Refresh" Width="14" Height="14"/>
+                        <TextBlock Text="Refresh"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <!-- Section 1a — Login behavior model -->
+            <Border Grid.Row="1" Classes="card-lg" Margin="0,0,0,14">
+                <Grid ColumnDefinitions="Auto,*">
+                    <StackPanel Grid.Column="0" Spacing="14" VerticalAlignment="Center" MinWidth="200">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <icons:MaterialIcon Kind="Robot" Width="28" Height="28"
+                                                Foreground="{DynamicResource AccentBrush}"/>
+                            <TextBlock Text="Login Behavior Model" Classes="h2"/>
+                        </StackPanel>
+                        <Border Classes="pill allow" HorizontalAlignment="Left"
+                                IsVisible="{Binding IsModelLoaded}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <icons:MaterialIcon Kind="CheckCircle" Width="12" Height="12"
+                                                    Foreground="{DynamicResource AllowFg}"/>
+                                <TextBlock Text="ACTIVE"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="pill deny" HorizontalAlignment="Left"
+                                IsVisible="{Binding !IsModelLoaded}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <icons:MaterialIcon Kind="CloseCircle" Width="12" Height="12"
+                                                    Foreground="{DynamicResource DenyFg}"/>
+                                <TextBlock Text="NOT LOADED"/>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Text="{Binding ModelPath}" FontSize="10"
+                                   FontFamily="JetBrains Mono,Cascadia Mono,Consolas,monospace"
+                                   Foreground="{DynamicResource TextTertiary}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <Grid Grid.Column="1" Margin="24,0,0,0">
+                        <UniformGrid Columns="4" Rows="1" IsVisible="{Binding IsMetaAvailable}">
+                            <StackPanel Spacing="6" Margin="0,0,12,0">
+                                <TextBlock Text="AUC" Classes="label"/>
+                                <TextBlock Text="{Binding Auc, StringFormat={}{0:F3}}"
+                                           FontSize="20" FontWeight="Bold" LetterSpacing="-0.3" LineHeight="24"
+                                           Foreground="{DynamicResource AllowFg}"/>
+                            </StackPanel>
+                            <StackPanel Spacing="6" Margin="6,0">
+                                <TextBlock Text="TRAINED" Classes="label"/>
+                                <TextBlock Text="{Binding TrainedAtUtc, StringFormat=MMM dd}"
+                                           FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextPrimary}"/>
+                            </StackPanel>
+                            <StackPanel Spacing="6" Margin="6,0">
+                                <TextBlock Text="ROWS" Classes="label"/>
+                                <TextBlock Text="{Binding RowsUsed}"
+                                           FontSize="20" FontWeight="Bold" LetterSpacing="-0.3" LineHeight="24"
+                                           Foreground="{DynamicResource TextPrimary}"/>
+                            </StackPanel>
+                            <StackPanel Spacing="6" Margin="12,0,0,0">
+                                <TextBlock Text="SIZE" Classes="label"/>
+                                <TextBlock Text="{Binding ModelSizeText}"
+                                           FontSize="20" FontWeight="Bold" LetterSpacing="-0.3" LineHeight="24"
+                                           Foreground="{DynamicResource AccentHover}"/>
+                            </StackPanel>
+                        </UniformGrid>
+                        <StackPanel IsVisible="{Binding !IsMetaAvailable}" VerticalAlignment="Center" Spacing="8">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <icons:MaterialIcon Kind="AlertCircleOutline" Width="18" Height="18"
+                                                    Foreground="{DynamicResource TrustMfaBrush}"/>
+                                <TextBlock Text="Model not trained yet" FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextPrimary}"/>
+                            </StackPanel>
+                            <TextBlock Text="Press Retrain Login below to train on seeded LoginLogs."
+                                       FontSize="12" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource TextSecondary}"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Section 1b — Network model (NEW) -->
+            <Border Grid.Row="2" Classes="card-lg" Margin="0,0,0,20">
+                <Grid ColumnDefinitions="Auto,*">
+                    <StackPanel Grid.Column="0" Spacing="14" VerticalAlignment="Center" MinWidth="200">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <icons:MaterialIcon Kind="Lan" Width="28" Height="28"
+                                                Foreground="{DynamicResource TrustMfaBrush}"/>
+                            <TextBlock Text="Network AI Model" Classes="h2"/>
+                        </StackPanel>
+                        <Border Classes="pill allow" HorizontalAlignment="Left"
+                                IsVisible="{Binding NetworkIsLoaded}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <icons:MaterialIcon Kind="CheckCircle" Width="12" Height="12"
+                                                    Foreground="{DynamicResource AllowFg}"/>
+                                <TextBlock Text="ACTIVE"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="pill deny" HorizontalAlignment="Left"
+                                IsVisible="{Binding !NetworkIsLoaded}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <icons:MaterialIcon Kind="CloseCircle" Width="12" Height="12"
+                                                    Foreground="{DynamicResource DenyFg}"/>
+                                <TextBlock Text="NOT LOADED"/>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Text="{Binding NetworkModelPath}" FontSize="10"
+                                   FontFamily="JetBrains Mono,Cascadia Mono,Consolas,monospace"
+                                   Foreground="{DynamicResource TextTertiary}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <Grid Grid.Column="1" Margin="24,0,0,0">
+                        <UniformGrid Columns="4" Rows="1" IsVisible="{Binding NetworkIsMetaAvailable}">
+                            <StackPanel Spacing="6" Margin="0,0,12,0">
+                                <TextBlock Text="AUC" Classes="label"/>
+                                <TextBlock Text="{Binding NetworkAuc, StringFormat={}{0:F3}}"
+                                           FontSize="20" FontWeight="Bold" LetterSpacing="-0.3" LineHeight="24"
+                                           Foreground="{DynamicResource MfaFg}"/>
+                            </StackPanel>
+                            <StackPanel Spacing="6" Margin="6,0">
+                                <TextBlock Text="TRAINED" Classes="label"/>
+                                <TextBlock Text="{Binding NetworkTrainedAtUtc, StringFormat=MMM dd}"
+                                           FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextPrimary}"/>
+                            </StackPanel>
+                            <StackPanel Spacing="6" Margin="6,0">
+                                <TextBlock Text="ROWS" Classes="label"/>
+                                <TextBlock Text="{Binding NetworkRowsUsed}"
+                                           FontSize="20" FontWeight="Bold" LetterSpacing="-0.3" LineHeight="24"
+                                           Foreground="{DynamicResource TextPrimary}"/>
+                            </StackPanel>
+                            <StackPanel Spacing="6" Margin="12,0,0,0">
+                                <TextBlock Text="SIZE" Classes="label"/>
+                                <TextBlock Text="{Binding NetworkModelSizeText}"
+                                           FontSize="20" FontWeight="Bold" LetterSpacing="-0.3" LineHeight="24"
+                                           Foreground="{DynamicResource AccentHover}"/>
+                            </StackPanel>
+                        </UniformGrid>
+                        <StackPanel IsVisible="{Binding !NetworkIsMetaAvailable}" VerticalAlignment="Center" Spacing="8">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <icons:MaterialIcon Kind="AlertCircleOutline" Width="18" Height="18"
+                                                    Foreground="{DynamicResource TrustMfaBrush}"/>
+                                <TextBlock Text="Network model not trained" FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextPrimary}"/>
+                            </StackPanel>
+                            <TextBlock Text="Press Retrain Network below — trains RandomizedPCA on NetworkLogs (needs ≥10 rows)."
+                                       FontSize="12" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource TextSecondary}"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Section 2 + 3 row -->
+            <Grid Grid.Row="3" ColumnDefinitions="1.3*,*" Margin="0,0,0,20" Height="360">
+
+                <!-- Timeline chart -->
+                <Border Grid.Column="0" Classes="card" Margin="0,0,10,0">
+                    <Grid RowDefinitions="Auto,Auto,*">
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10">
+                            <icons:MaterialIcon Kind="ChartLine" Width="16" Height="16"
+                                                Foreground="{DynamicResource AccentBrush}"/>
+                            <TextBlock Text="ML activity (last 14 days)" Classes="h2"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="20" Margin="0,8,0,12">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Border Width="10" Height="10" CornerRadius="2" Background="#EC4899" VerticalAlignment="Center"/>
+                                <TextBlock FontSize="11" Foreground="{DynamicResource TextSecondary}">
+                                    <Run Text="Login ML"/>
+                                    <Run Text="("/>
+                                    <Run Text="{Binding LoginMlEvents14d}" FontWeight="SemiBold"/>
+                                    <Run Text=")"/>
+                                </TextBlock>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Border Width="10" Height="10" CornerRadius="2" Background="#F59E0B" VerticalAlignment="Center"/>
+                                <TextBlock FontSize="11" Foreground="{DynamicResource TextSecondary}">
+                                    <Run Text="Network ML"/>
+                                    <Run Text="("/>
+                                    <Run Text="{Binding NetworkMlEvents14d}" FontWeight="SemiBold"/>
+                                    <Run Text=")"/>
+                                </TextBlock>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Border Width="10" Height="10" CornerRadius="2" Background="#22C55E" VerticalAlignment="Center"/>
+                                <TextBlock FontSize="11" Foreground="{DynamicResource TextSecondary}">
+                                    <Run Text="Policy denied (behavior)"/>
+                                    <Run Text="("/>
+                                    <Run Text="{Binding PolicyDenied14d}" FontWeight="SemiBold"/>
+                                    <Run Text=")"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </StackPanel>
+                        <oxy:PlotView Grid.Row="2" Model="{Binding TimelinePlot}" Background="Transparent"/>
+                    </Grid>
+                </Border>
+
+                <!-- Top-5 login anomalies -->
+                <Border Grid.Column="1" Classes="card" Margin="10,0,0,0" Padding="0">
+                    <Grid RowDefinitions="Auto,*">
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="20,20,20,12">
+                            <icons:MaterialIcon Kind="TrophyOutline" Width="16" Height="16"
+                                                Foreground="{DynamicResource TrustMfaBrush}"/>
+                            <TextBlock Text="Top-5 login ML anomalies (7d)" Classes="h2"/>
+                            <TextBlock FontSize="11" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextSecondary}">
+                                <Run Text="("/>
+                                <Run Text="{Binding TopAnomaliesCount}" FontWeight="SemiBold"/>
+                                <Run Text="below 50)"/>
+                            </TextBlock>
+                        </StackPanel>
+                        <DataGrid Grid.Row="1"
+                                  ItemsSource="{Binding TopAnomalies}"
+                                  IsReadOnly="True" AutoGenerateColumns="False"
+                                  GridLinesVisibility="Horizontal" HeadersVisibility="Column">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Time"     Binding="{Binding TimestampUtc, StringFormat=MMM dd}"    Width="100"/>
+                                <DataGridTextColumn Header="User"     Binding="{Binding Username}"                                  Width="*"/>
+                                <DataGridTextColumn Header="ML"       Binding="{Binding MlScore, StringFormat={}{0:F0}}"             Width="60"/>
+                                <DataGridTextColumn Header="Decision" Binding="{Binding Decision}"                                   Width="100"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Section 4 — Retrain buttons (one per model) -->
+            <Border Grid.Row="4" Classes="card">
+                <StackPanel Spacing="14">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <icons:MaterialIcon Kind="Cog" Width="18" Height="18"
+                                            Foreground="{DynamicResource AccentBrush}"/>
+                        <TextBlock Text="Retrain models" Classes="h2"/>
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" FontSize="12" TextWrapping="Wrap" MaxWidth="700"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondary}">
+                            <Run Text="Login model — RandomizedPCA on"/>
+                            <Run Text="LoginLogs" FontFamily="JetBrains Mono,Cascadia Mono,Consolas,monospace"/>
+                            <Run Text=". BehaviorPIP picks it up on next login."/>
+                        </TextBlock>
+                        <Button Grid.Column="1" Classes="Primary"
+                                Command="{Binding RetrainCommand}"
+                                Height="36" MinWidth="160"
+                                FontWeight="SemiBold"
+                                VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <icons:MaterialIcon Kind="Cog" Width="14" Height="14" IsVisible="{Binding !IsTraining}"/>
+                                <icons:MaterialIcon Kind="ProgressClock" Width="14" Height="14" IsVisible="{Binding IsTraining}"/>
+                                <TextBlock Text="Retrain Login"  IsVisible="{Binding !IsTraining}"/>
+                                <TextBlock Text="Training…"       IsVisible="{Binding IsTraining}"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+
+                    <Border Classes="divider"/>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" FontSize="12" TextWrapping="Wrap" MaxWidth="700"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextSecondary}">
+                            <Run Text="Network model — RandomizedPCA on"/>
+                            <Run Text="NetworkLogs" FontFamily="JetBrains Mono,Cascadia Mono,Consolas,monospace"/>
+                            <Run Text=". IntrusionDetector uses it as its 4th detector path."/>
+                        </TextBlock>
+                        <Button Grid.Column="1"
+                                Command="{Binding RetrainNetworkCommand}"
+                                Height="36" MinWidth="160"
+                                FontWeight="SemiBold"
+                                VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <icons:MaterialIcon Kind="Lan" Width="14" Height="14" IsVisible="{Binding !NetworkIsTraining}"/>
+                                <icons:MaterialIcon Kind="ProgressClock" Width="14" Height="14" IsVisible="{Binding NetworkIsTraining}"/>
+                                <TextBlock Text="Retrain Network" IsVisible="{Binding !NetworkIsTraining}"/>
+                                <TextBlock Text="Training…"        IsVisible="{Binding NetworkIsTraining}"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

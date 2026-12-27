@@ -1,0 +1,36 @@
+# .NET build outputs
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / VS / VS Code
+.vs/
+.idea/
+.vscode/
+
+# Databases / ML artifacts (generated at runtime)
+*.db
+*.db-shm
+*.db-wal
+aiztg.db
+model.zip
+
+# EXCEPT prebuilt snapshot (committed for fast-setup on fresh clones — see backend/setup-fast.ps1)
+!backend/prebuilt/
+!backend/prebuilt/*.db
+!backend/prebuilt/*.zip
+!backend/prebuilt/*.json
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+*.env
+.env.local
