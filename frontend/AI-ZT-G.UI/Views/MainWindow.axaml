@@ -3,7 +3,7 @@
         xmlns:vm="using:AI_ZT_G.UI.ViewModels"
         x:Class="AI_ZT_G.UI.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
-        Title="AI-ZT-G · Zero Trust Gateway"
+        Title="Enhancing Cybersecurity in Government Institutions Using AI-Based Zero Trust and context-aware access control"
         Width="1200" Height="780"
         MinWidth="900" MinHeight="600"
         Background="{DynamicResource AppBackground}">

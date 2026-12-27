@@ -1,4 +1,4 @@
-﻿# AI-ZT-G · Zero Trust Gateway
+﻿# Enhancing Cybersecurity in Government Institutions Using AI-Based Zero Trust and context-aware access control
 
 **My graduation project in cybersecurity**
 
