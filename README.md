@@ -1,4 +1,6 @@
-﻿# Enhancing Cybersecurity in Government Institutions Using AI-Based Zero Trust and context-aware access control
+﻿![AI-ZT-G Zero Trust Gateway — a shield protecting a government building](docs/ai-zt-g-cover.png)
+
+# Enhancing Cybersecurity in Government Institutions Using AI-Based Zero Trust and context-aware access control
 
 **My graduation project in cybersecurity**
 
