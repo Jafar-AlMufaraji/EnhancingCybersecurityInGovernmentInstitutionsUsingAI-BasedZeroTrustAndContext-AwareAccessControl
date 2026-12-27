@@ -13,7 +13,7 @@
         <FluentTheme/>
         <semi:SemiTheme Locale="en-US"/>
         <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
-        <StyleInclude Source="avares://AI-ZT-G.UI/Styles/AppStyles.axaml"/>
+        <StyleInclude Source="avares://Gateway.UI/Styles/AppStyles.axaml"/>
     </Application.Styles>
 
     <Application.Resources>

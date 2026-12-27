@@ -74,7 +74,7 @@ public sealed partial class LoginViewModel : ViewModelBase
                 DeviceFingerprint: DeviceFingerprint.Current(),
                 DeviceId:          null,
                 TimestampUtc:      DateTime.UtcNow,
-                UserAgent:         "AI-ZT-G.UI/1.0");
+                UserAgent:         "Gateway.UI/1.0");
 
             var result = await pep.EvaluateAsync(ctx);
             await RouteDecisionAsync(result, authResult.EmployeeId.Value);

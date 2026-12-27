@@ -11,7 +11,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\AI-ZT-G.Data\AI-ZT-G.Data.csproj" />
+    <ProjectReference Include="..\Gateway.Data\Gateway.Data.csproj" />
   </ItemGroup>
 
   <ItemGroup>

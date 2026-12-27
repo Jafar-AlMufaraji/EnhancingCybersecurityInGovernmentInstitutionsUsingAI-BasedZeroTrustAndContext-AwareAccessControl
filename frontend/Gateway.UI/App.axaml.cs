@@ -122,7 +122,7 @@ public partial class App : Application
     {
         var backendDb = Path.GetFullPath(Path.Combine(
             AppContext.BaseDirectory, "..", "..", "..", "..", "..",
-            "backend", "AI-ZT-G.ConsoleTest", "bin", "Debug", "net8.0", "aiztg.db"));
+            "backend", "Gateway.ConsoleTest", "bin", "Debug", "net8.0", "aiztg.db"));
         return File.Exists(backendDb) ? backendDb : Path.Combine(AppContext.BaseDirectory, "aiztg.db");
     }
 
@@ -130,7 +130,7 @@ public partial class App : Application
     {
         var backendModel = Path.GetFullPath(Path.Combine(
             AppContext.BaseDirectory, "..", "..", "..", "..", "..",
-            "backend", "AI-ZT-G.ConsoleTest", "bin", "Debug", "net8.0", "model.zip"));
+            "backend", "Gateway.ConsoleTest", "bin", "Debug", "net8.0", "model.zip"));
         return File.Exists(backendModel) ? backendModel : Path.Combine(AppContext.BaseDirectory, "model.zip");
     }
 
@@ -138,7 +138,7 @@ public partial class App : Application
     {
         var backendModel = Path.GetFullPath(Path.Combine(
             AppContext.BaseDirectory, "..", "..", "..", "..", "..",
-            "backend", "AI-ZT-G.ConsoleTest", "bin", "Debug", "net8.0", "network-model.zip"));
+            "backend", "Gateway.ConsoleTest", "bin", "Debug", "net8.0", "network-model.zip"));
         return File.Exists(backendModel) ? backendModel : Path.Combine(AppContext.BaseDirectory, "network-model.zip");
     }
 

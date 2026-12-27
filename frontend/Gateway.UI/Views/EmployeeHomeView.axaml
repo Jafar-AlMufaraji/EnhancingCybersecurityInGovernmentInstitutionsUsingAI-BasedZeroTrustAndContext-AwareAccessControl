@@ -15,7 +15,7 @@
                 <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
                     <icons:MaterialIcon Kind="ShieldCheckOutline" Width="22" Height="22"
                                         Foreground="{DynamicResource AllowFg}"/>
-                    <TextBlock Text="AI-ZT-G" FontSize="15" FontWeight="SemiBold"
+                    <TextBlock Text="Enhancing Cybersecurity in Government Institutions Using AI-Based Zero Trust and context-aware access control" MaxWidth="345" TextWrapping="Wrap" FontSize="13" FontWeight="SemiBold"
                                VerticalAlignment="Center" LetterSpacing="-0.1"
                                Foreground="{DynamicResource TextPrimary}"/>
                 </StackPanel>

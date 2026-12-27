@@ -1,5 +1,5 @@
 #!/usr/bin/env pwsh
-# AI-ZT-G -- End-to-end backend demo rehearsal for Windows (PowerShell).
+# Enhancing Cybersecurity in Government Institutions Using AI-Based Zero Trust and context-aware access control -- End-to-end backend demo rehearsal for Windows (PowerShell).
 # Runs the full 8-scenario sweep with clean banners and a final DB summary.
 # Mirror of demo.sh -- use before committee demo day to verify everything is green.
 
@@ -7,8 +7,8 @@ $ErrorActionPreference = 'Stop'
 
 Set-Location -Path $PSScriptRoot
 
-$Db    = 'AI-ZT-G.ConsoleTest\bin\Debug\net8.0\aiztg.db'
-$Model = 'AI-ZT-G.ConsoleTest\bin\Debug\net8.0\model.zip'
+$Db    = 'Gateway.ConsoleTest\bin\Debug\net8.0\aiztg.db'
+$Model = 'Gateway.ConsoleTest\bin\Debug\net8.0\model.zip'
 
 function Write-Banner {
     param([Parameter(Mandatory)][string]$Title)
@@ -24,7 +24,7 @@ function Invoke-Scenario {
         [Parameter(Mandatory)][string]$Title
     )
     Write-Banner $Title
-    & dotnet run --project AI-ZT-G.ConsoleTest -- $Name
+    & dotnet run --project Gateway.ConsoleTest -- $Name
     if ($LASTEXITCODE -ne 0) {
         Write-Host ''
         Write-Host "[DEMO-FAIL] '$Name' exited $LASTEXITCODE" -ForegroundColor Red
@@ -49,7 +49,7 @@ if ($LASTEXITCODE -ne 0) {
 
 # ---------- 2 . Clean slate ----------
 Write-Banner 'RESET -- delete DB + model'
-& dotnet run --project AI-ZT-G.ConsoleTest -- reset
+& dotnet run --project Gateway.ConsoleTest -- reset
 
 # ---------- 3 . Phase 1: Data Layer ----------
 Invoke-Scenario 'seed' 'PHASE 1 . Seed 5 depts / 50 employees / 80 devices / 200 docs / 3000 logs / 20 threat IPs'

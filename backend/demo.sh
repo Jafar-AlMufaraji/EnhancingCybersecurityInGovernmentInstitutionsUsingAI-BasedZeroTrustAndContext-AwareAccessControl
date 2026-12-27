@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# AI-ZT-G — End-to-end backend demo rehearsal.
+# Enhancing Cybersecurity in Government Institutions Using AI-Based Zero Trust and context-aware access control — End-to-end backend demo rehearsal.
 # Runs the full 8-scenario sweep with clean banners and a final DB summary.
 # Use before committee demo day to verify everything is green on the target machine.
 
@@ -17,9 +17,9 @@ fi
 
 cd "$(dirname "$0")" || { echo "[FATAL] cd to script dir failed" >&2; exit 1; }
 
-DB=AI-ZT-G.ConsoleTest/bin/Debug/net8.0/aiztg.db
-MODEL=AI-ZT-G.ConsoleTest/bin/Debug/net8.0/model.zip
-NETWORK_MODEL=AI-ZT-G.ConsoleTest/bin/Debug/net8.0/network-model.zip
+DB=Gateway.ConsoleTest/bin/Debug/net8.0/aiztg.db
+MODEL=Gateway.ConsoleTest/bin/Debug/net8.0/model.zip
+NETWORK_MODEL=Gateway.ConsoleTest/bin/Debug/net8.0/network-model.zip
 
 banner() {
     echo ""
@@ -30,7 +30,7 @@ banner() {
 
 run_scenario() {
     banner "$2"
-    if ! dotnet run --project AI-ZT-G.ConsoleTest -- "$1"; then
+    if ! dotnet run --project Gateway.ConsoleTest -- "$1"; then
         echo ""
         echo "[DEMO-FAIL] '$1' exited non-zero"
         exit 2
@@ -47,7 +47,7 @@ fi
 
 # ---------- 1 · Clean slate ----------
 banner "RESET — delete DB + model"
-dotnet run --project AI-ZT-G.ConsoleTest -- reset
+dotnet run --project Gateway.ConsoleTest -- reset
 
 # ---------- 2 · Phase 1: Data Layer ----------
 run_scenario "seed"   "PHASE 1 · Seed 5 depts / 50 employees / 80 devices / 200 docs / 3000 logs / 20 threat IPs"

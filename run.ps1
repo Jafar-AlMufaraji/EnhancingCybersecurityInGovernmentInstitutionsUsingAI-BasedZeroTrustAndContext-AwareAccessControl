@@ -1,5 +1,5 @@
 #!/usr/bin/env pwsh
-# AI-ZT-G -- One-command launcher (Windows).
+# Enhancing Cybersecurity in Government Institutions Using AI-Based Zero Trust and context-aware access control -- One-command launcher (Windows).
 # From a fresh clone: builds everything, restores the prebuilt DB + ML models,
 # and launches the Avalonia UI. No seeding, no training, no waiting.
 #
@@ -10,7 +10,7 @@ Set-Location -Path $PSScriptRoot
 
 Write-Host ''
 Write-Host '========================================================================'
-Write-Host '  AI-ZT-G -- One-command launcher'
+Write-Host '  Enhancing Cybersecurity in Government Institutions Using AI-Based Zero Trust and context-aware access control -- One-command launcher'
 Write-Host '========================================================================'
 
 # ---------- 1. Sanity: dotnet available ----------
@@ -29,7 +29,7 @@ if ($LASTEXITCODE -ne 0) { Pop-Location; Write-Host '[FATAL] backend build faile
 # ---------- 3. Restore prebuilt DB + models into the run folder ----------
 Write-Host ''
 Write-Host '[2/4] Restoring prebuilt DB + ML models ...'
-$RunDir   = 'AI-ZT-G.ConsoleTest\bin\Debug\net8.0'
+$RunDir   = 'Gateway.ConsoleTest\bin\Debug\net8.0'
 $Prebuilt = 'prebuilt'
 if (-not (Test-Path $RunDir))   { New-Item -ItemType Directory -Path $RunDir -Force | Out-Null }
 if (-not (Test-Path $Prebuilt)) { Pop-Location; Write-Host '[FATAL] backend\prebuilt\ missing' -ForegroundColor Red; exit 2 }
@@ -45,7 +45,7 @@ Pop-Location
 # ---------- 4. Build frontend (first run may download Avalonia) ----------
 Write-Host ''
 Write-Host '[3/4] Building frontend ...'
-Push-Location 'frontend\AI-ZT-G.UI'
+Push-Location 'frontend\Gateway.UI'
 & dotnet build -v q
 if ($LASTEXITCODE -ne 0) { Pop-Location; Write-Host '[FATAL] frontend build failed' -ForegroundColor Red; exit 2 }
 

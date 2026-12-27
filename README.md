@@ -1,4 +1,4 @@
-﻿![AI-ZT-G Zero Trust Gateway — a shield protecting a government building](docs/ai-zt-g-cover.png)
+﻿![Enhancing Cybersecurity in Government Institutions Using AI-Based Zero Trust and context-aware access control — a shield protecting a government building](docs/cover.png)
 
 # Enhancing Cybersecurity in Government Institutions Using AI-Based Zero Trust and context-aware access control
 
@@ -6,7 +6,7 @@
 
 Should an employee who signed in on a familiar device this morning get the same access decision from a new device at midnight?
 
-I built AI-ZT-G to explore that question in the context of government institutions. The project applies Zero Trust principles to sensitive documents by evaluating the context of each access request, even after a user has signed in.
+I built this desktop application to explore that question in the context of government institutions. The project applies Zero Trust principles to sensitive documents by evaluating the context of each access request, even after a user has signed in.
 
 ## How a request is evaluated
 
@@ -34,15 +34,38 @@ Employees can sign in, complete verification when prompted, and request access t
 
 ## Run locally
 
-This academic prototype uses C# and .NET 8, Avalonia UI, Entity Framework Core, SQLite, and ML.NET. Use a local test environment with the .NET 8 SDK installed.
+Install the .NET 8 SDK and extract the repository ZIP into a short path such as `C:\Gateway`, or clone the repository there. Open a terminal in the folder containing `run.ps1` and `run.sh`. The first build needs internet access to restore NuGet packages. SQLite is included, so there is no separate database server to configure.
 
-1. Clone this repository and open a terminal in its root directory.
-2. On Windows, run `.\run.ps1` in PowerShell. On Linux or macOS, run `bash run.sh`.
-3. Choose a sample account from the launcher's terminal output and sign in.
+| Platform | First launch |
+| --- | --- |
+| Windows PowerShell | `.\run.ps1` |
+| Linux or macOS | `bash run.sh` |
 
-The launchers copy the included synthetic database and trained models into the build directory on every run. This replaces previous runtime data. To keep changes between launches, run `dotnet run --no-build --project frontend/AI-ZT-G.UI` after the initial setup.
+**The launch scripts reset the working database and models on every run.** To reopen the application and keep local changes after the first setup, run the following command from the repository root.
 
-Use the sample accounts only for local testing. Keep real credentials and sensitive documents out of this environment.
+```sh
+dotnet run --no-build --project frontend/Gateway.UI
+```
+
+## Test accounts
+
+These credentials belong to the synthetic database included with this academic prototype. Use them only in a local test environment. Never use real credentials or confidential documents.
+
+| Role | Username | Password |
+| --- | --- | --- |
+| Administrator | `noor.albasri.3` | `Seed@Emp3` |
+| Manager | `noor.albaghdadi.1` | `Seed@Emp1` |
+| Employee | `maryam.albaghdadi.4` | `Seed@Emp4` |
+
+## Try the access workflow
+
+1. Enter the employee username and password exactly as shown above and select **Sign in**.
+2. If the app requests MFA, enter the six-digit code shown on the verification screen and select **Verify**. This on-screen code is a simulation for local testing.
+3. If access is granted, open the documents view and request a sample document. A valid password alone does not guarantee access. The policy also evaluates the request context.
+4. Sign out and try the manager account to compare the available actions.
+5. Sign in as the administrator and open **Security Dashboard**. Review the recent requests, MFA rate, and denials. Open **Access Logs** to inspect individual decisions and compare them with the policy settings.
+
+If a request is denied, review the recorded decision before retrying. If you changed a test password and need the original accounts, close the application and run the first-launch script again only if you are ready to discard local changes.
 
 ## Acknowledgments
 

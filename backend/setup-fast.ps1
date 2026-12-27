@@ -1,5 +1,5 @@
 #!/usr/bin/env pwsh
-# AI-ZT-G -- Fast setup for Windows (PowerShell).
+# Enhancing Cybersecurity in Government Institutions Using AI-Based Zero Trust and context-aware access control -- Fast setup for Windows (PowerShell).
 # Skips the 2-minute seed/train pipeline by copying pre-built artifacts into the run folder.
 # Use on fresh clones when the committee / demo happens in the next 5 minutes.
 
@@ -7,11 +7,11 @@ $ErrorActionPreference = 'Stop'
 Set-Location -Path $PSScriptRoot
 
 $Prebuilt = 'prebuilt'
-$RunDir   = 'AI-ZT-G.ConsoleTest\bin\Debug\net8.0'
+$RunDir   = 'Gateway.ConsoleTest\bin\Debug\net8.0'
 
 Write-Host ''
 Write-Host '========================================================================'
-Write-Host '  AI-ZT-G -- FAST SETUP'
+Write-Host '  Enhancing Cybersecurity in Government Institutions Using AI-Based Zero Trust and context-aware access control -- FAST SETUP'
 Write-Host '========================================================================'
 
 # 1. Build (still required -- DLLs do not ship with the prebuilt snapshot)
@@ -43,6 +43,6 @@ Get-ChildItem $RunDir\aiztg.db, $RunDir\model.zip, $RunDir\network-model.zip | F
 Write-Host ''
 Write-Host '========================================================================'
 Write-Host '  DONE. Run the UI:'
-Write-Host '    cd ..\frontend\AI-ZT-G.UI'
+Write-Host '    cd ..\frontend\Gateway.UI'
 Write-Host '    dotnet run'
 Write-Host '========================================================================'

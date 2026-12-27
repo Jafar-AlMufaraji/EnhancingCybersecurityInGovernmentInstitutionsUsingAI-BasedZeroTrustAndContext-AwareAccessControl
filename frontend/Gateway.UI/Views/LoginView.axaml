@@ -22,7 +22,7 @@
                         <Ellipse Width="12" Height="12" Fill="{DynamicResource AccentBrush}"
                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Grid>
-                    <TextBlock Text="AI-ZT-G" Classes="display"
+                    <TextBlock Text="Enhancing Cybersecurity in Government Institutions Using AI-Based Zero Trust and context-aware access control" FontSize="18" FontWeight="SemiBold" MaxWidth="360" TextWrapping="Wrap" TextAlignment="Center"
                                HorizontalAlignment="Center" Margin="0,4,0,0"/>
                     <TextBlock Text="ZERO TRUST GATEWAY" Classes="section-title"
                                HorizontalAlignment="Center"/>

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# AI-ZT-G -- Fast setup (Linux/macOS).
+# Enhancing Cybersecurity in Government Institutions Using AI-Based Zero Trust and context-aware access control -- Fast setup (Linux/macOS).
 # Skips the 2-minute seed/train pipeline by copying pre-built artifacts into the run folder.
 
 set -u
@@ -16,11 +16,11 @@ if ! command -v dotnet >/dev/null 2>&1; then
 fi
 
 PREBUILT="prebuilt"
-RUN_DIR="AI-ZT-G.ConsoleTest/bin/Debug/net8.0"
+RUN_DIR="Gateway.ConsoleTest/bin/Debug/net8.0"
 
 echo ""
 echo "========================================================================"
-echo "  AI-ZT-G -- FAST SETUP"
+echo "  Enhancing Cybersecurity in Government Institutions Using AI-Based Zero Trust and context-aware access control -- FAST SETUP"
 echo "========================================================================"
 
 echo ""
@@ -48,6 +48,6 @@ ls -lh "$RUN_DIR/aiztg.db" "$RUN_DIR/model.zip" "$RUN_DIR/network-model.zip"
 echo ""
 echo "========================================================================"
 echo "  DONE. Run the UI:"
-echo "    cd ../frontend/AI-ZT-G.UI"
+echo "    cd ../frontend/Gateway.UI"
 echo "    dotnet run"
 echo "========================================================================"

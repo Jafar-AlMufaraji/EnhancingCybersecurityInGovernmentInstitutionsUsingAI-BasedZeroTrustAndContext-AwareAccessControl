@@ -205,7 +205,7 @@ switch (command)
         return 0;
     }
     default:
-        Console.WriteLine("AI-ZT-G ConsoleTest");
+        Console.WriteLine("Enhancing Cybersecurity in Government Institutions Using AI-Based Zero Trust and context-aware access control ConsoleTest");
         Console.WriteLine("  seed             — Phase 1: create + seed DB");
         Console.WriteLine("  verify           — Phase 1: report row counts");
         Console.WriteLine("  scenario-allow   — Phase 2: normal login → Allow");

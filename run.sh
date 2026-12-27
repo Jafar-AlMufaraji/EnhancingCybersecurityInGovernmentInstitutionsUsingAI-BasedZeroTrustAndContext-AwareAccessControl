@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# AI-ZT-G -- One-command launcher (Linux/macOS).
+# Enhancing Cybersecurity in Government Institutions Using AI-Based Zero Trust and context-aware access control -- One-command launcher (Linux/macOS).
 # From a fresh clone: builds everything, restores the prebuilt DB + ML models,
 # and launches the Avalonia UI. No seeding, no training, no waiting.
 #
@@ -24,7 +24,7 @@ fi
 
 echo ""
 echo "========================================================================"
-echo "  AI-ZT-G -- One-command launcher"
+echo "  Enhancing Cybersecurity in Government Institutions Using AI-Based Zero Trust and context-aware access control -- One-command launcher"
 echo "========================================================================"
 
 # 1. Build backend
@@ -35,7 +35,7 @@ echo "[1/4] Building backend ..."
 # 2. Restore prebuilt DB + models
 echo ""
 echo "[2/4] Restoring prebuilt DB + ML models ..."
-RUN_DIR="backend/AI-ZT-G.ConsoleTest/bin/Debug/net8.0"
+RUN_DIR="backend/Gateway.ConsoleTest/bin/Debug/net8.0"
 PREBUILT="backend/prebuilt"
 mkdir -p "$RUN_DIR"
 [ -d "$PREBUILT" ] || { echo "[FATAL] $PREBUILT missing" >&2; exit 2; }
@@ -50,7 +50,7 @@ echo "       restored: aiztg.db, model.zip (+meta), network-model.zip (+meta)"
 # 3. Build frontend
 echo ""
 echo "[3/4] Building frontend ..."
-(cd frontend/AI-ZT-G.UI && dotnet build -v q) || { echo "[FATAL] frontend build failed" >&2; exit 2; }
+(cd frontend/Gateway.UI && dotnet build -v q) || { echo "[FATAL] frontend build failed" >&2; exit 2; }
 
 # 4. Launch UI
 echo ""
@@ -64,5 +64,5 @@ echo "    Employee : maryam.albaghdadi.4   / Seed@Emp4"
 echo "========================================================================"
 echo ""
 
-cd frontend/AI-ZT-G.UI
+cd frontend/Gateway.UI
 exec dotnet run --no-build
